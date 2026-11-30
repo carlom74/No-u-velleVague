@@ -1,6 +1,6 @@
 {
   "name": "no-u-velle-vague",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,11 @@
     "test:legacy": "node --experimental-strip-types --test test/*.test.ts",
     "test:browser": "python3 -m http.server 8080",
     "build": "node scripts/build-check.mjs",
-    "dev": "python3 -m http.server 8080"
+    "dev": "python3 -m http.server 8080",
+    "check:types": "tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --allowImportingTsExtensions src/model.ts"
   },
-  "devDependencies": {"typescript":"^5.8.3","linkedom":"^0.18.0"}
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "linkedom": "^0.18.0"
+  }
 }

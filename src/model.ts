@@ -41,10 +41,10 @@ export type EsitoRisoluzioneAncora =
  | {stato:'ambigua';nodoId:string;occorrenze:number[];messaggio:string}
  | {stato:'contesto-non-corrispondente';nodoId:string;occorrenze:number[];messaggio:string};
 export interface AttoCanonico {
-  schemaVersion:'1.0.0'; id:string; identita:{ urn:string|null; titolo:string|null; tipo:string|null; numero:string|null; data:string|null; versione:string|null };
+  schemaVersion:'1.1.0'; id:string; identita:{ urn:string|null; titolo:string|null; tipo:string|null; numero:string|null; data:string|null; versione:string|null };
   fonte:{ tipo:'normattiva-html'|'akn'; acquisitaIl:string; nomeFile?:string; xmlOriginale?:string };
   profilo:ProfiloStrutturale; radice:NodoNormativo; diagnostica:Diagnostica[];
-  indiceEid:Record<string,string[]>; statistiche:{ nodi:number; testoCaratteri:number };
+  indiceEid:Record<string,string[]>; statistiche:{ nodi:number; testoCaratteri:number; nodiXml?:number; partizioniNormative?:number; partizioniNovellabili?:number };
 }
 const slug=(s:string)=>s.normalize('NFKD').replace(/[^\w.-]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'nodo';
 function node(id:string,tipo:TipoPartizione,etichetta:string|null,testo:string,origine:NodoNormativo['origine'],figli:NodoNormativo[]=[]):NodoNormativo {
@@ -52,19 +52,19 @@ function node(id:string,tipo:TipoPartizione,etichetta:string|null,testo:string,o
 }
 function fromParser(n:NodoParser,path:string):NodoNormativo {
  const x=node(path,n.tipo,n.etichetta||null,n.testo,'normattiva-html',n.figli.map((c,i)=>fromParser(c,`${path}/${c.tipo}-${slug(c.etichetta||String(i+1))}`)));
- x.metadati={marca:n.marca,implicito:n.implicito,inserito:n.inserito,continuazioni:n.continuazioni,origineParser:n.origine}; return x;
+ x.metadati={marca:n.marca,implicito:n.implicito,inserito:n.inserito,continuazioni:n.continuazioni,origineParser:n.origine,novellabile:['comma','capoverso','lettera','numero'].includes(n.tipo),classificazione:'articolato_vigente',statoVigenza:'vigente_non_attestato'}; return x;
 }
 export function daArticoliNormattiva(articoli:Articolo[], meta:Partial<AttoCanonico['identita']>={}, urn:string|null=null):AttoCanonico {
  const diagnostica:Diagnostica[]=[];
  const children=articoli.map((a,i)=>{
    const id=`atto/articolo-${slug(a.numero||String(i+1))}`;
    const art=node(id,'articolo',a.numero,a.commi.map(c=>`${c.marca}${c.testo}${c.continuazioni.map(k=>k.testo).join('')}`).join('\n'),'normattiva-html',a.commi.map((c,j)=>fromParser(c,`${id}/${c.tipo}-${slug(c.etichetta||String(j+1))}`)));
-   art.rubrica=a.rubrica; art.metadati={note:a.note,aggiornamenti:a.aggiornamenti,piatto:a.piatto,tabella:a.tabella,conservazione:a.conservazione};
+   art.rubrica=a.rubrica; art.metadati={note:a.note,aggiornamenti:a.aggiornamenti,piatto:a.piatto,tabella:a.tabella,conservazione:a.conservazione,novellabile:true,classificazione:'articolato_vigente',statoVigenza:'vigente_non_attestato'};
    a.avvisi.forEach(v=>diagnostica.push({codice:v.codice,severita:'avviso',messaggio:v.messaggio,percorso:id}));
    if(!a.conservazione.ok) diagnostica.push({codice:'conservazione-non-verificata',severita:'errore',messaggio:a.conservazione.dettaglio||'Conservazione non verificata',percorso:id});
    return art;
  });
- return finalize({schemaVersion:'1.0.0',id:`atto-${slug(urn||meta.urn||'normattiva')}`,identita:{urn,titolo:meta.titolo??null,tipo:meta.tipo??null,numero:meta.numero??null,data:meta.data??null,versione:meta.versione??null},fonte:{tipo:'normattiva-html',acquisitaIl:new Date().toISOString()},profilo:structuredClone(PROFILO_STANDARD),radice:node('atto','atto',null,'','normattiva-html',children),diagnostica,indiceEid:{},statistiche:{nodi:0,testoCaratteri:0}});
+ return finalize({schemaVersion:'1.1.0',id:`atto-${slug(urn||meta.urn||'normattiva')}`,identita:{urn,titolo:meta.titolo??null,tipo:meta.tipo??null,numero:meta.numero??null,data:meta.data??null,versione:meta.versione??null},fonte:{tipo:'normattiva-html',acquisitaIl:new Date().toISOString()},profilo:structuredClone(PROFILO_STANDARD),radice:node('atto','atto',null,'','normattiva-html',children),diagnostica,indiceEid:{},statistiche:{nodi:0,testoCaratteri:0}});
 }
 const MAP:Record<string,TipoPartizione>={
  akomaNtoso:'atto',act:'atto',bill:'atto',doc:'atto',body:'elemento',mainBody:'elemento',
@@ -101,42 +101,37 @@ function directText(el:Element):string {
  return out.join('').replace(/[\t\r\n ]+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
 }
 function xmlNode(el:Element,path:string,diagnostica:Diagnostica[],eidSeen:Map<string,string[]>):NodoNormativo {
- const local=localName(el); const tipo=MAP[local]||'sconosciuto';
- const eid=el.getAttribute('eId'); const sourceId=el.getAttribute('id');
+ const local=localName(el),tipo=MAP[local]||'sconosciuto';
+ const eid=el.getAttribute('eId'),sourceId=el.getAttribute('id');
  const id=`${path}/${slug(sourceId||eid||`${local}-${Array.from(el.parentElement?.children||[]).indexOf(el)+1}`)}`;
- const childElements=elementChildren(el);
- const num=childElements.find(c=>localName(c)==='num');
- const heading=childElements.find(c=>localName(c)==='heading');
- // Le tabelle sono contenuto documentale: non devono essere perse per effetto
- // delle esclusioni applicate ad altri rami editoriali/presentazionali.
- // I contenitori presentation sono normalmente esclusi dall'albero normativo.
- // Se però racchiudono una tabella (come negli allegati comparativi), non vanno
- // scartati: si conserva il ramo necessario a raggiungere table/tr/td/th.
- const contieneTabella=(el:Element):boolean=>{
-  if(['table','tr','td','th'].includes(localName(el))) return true;
-  return elementChildren(el).some(contieneTabella);
- };
- const children=childElements.filter(c=>
-  ((!IGNORE.has(localName(c))) || (localName(c)==='presentation' && contieneTabella(c)))
-  && !['num','heading'].includes(localName(c))
- ).map((c,i)=>xmlNode(c,`${id}/${localName(c)}-${i+1}`,diagnostica,eidSeen));
+ const childElements=elementChildren(el),num=childElements.find(c=>localName(c)==='num'),heading=childElements.find(c=>localName(c)==='heading');
+ const children=childElements.filter(c=>!IGNORE.has(localName(c))&&!['num','heading'].includes(localName(c))).map((c,i)=>xmlNode(c,`${id}/${localName(c)}-${i+1}`,diagnostica,eidSeen));
  const label=num?.textContent?.replace(/\s+/g,' ').trim()||null;
- const x=node(id,tipo,label,directText(el),'akn',children);
- x.eId=eid; x.identificativoSorgente=sourceId||null;
- x.rubrica=heading?.textContent?.replace(/\s+/g,' ').trim()||null;
+ const x=node(id,tipo,label,directText(el),'akn',children);x.eId=eid;x.identificativoSorgente=sourceId||null;x.rubrica=heading?.textContent?.replace(/\s+/g,' ').trim()||null;
  for(const a of Array.from(el.attributes))x.attributi[a.name]=a.value;
  if(eid){const paths=eidSeen.get(eid)||[];paths.push(id);eidSeen.set(eid,paths);}
- if(tipo==='sconosciuto'){
-  x.contenutoNonInterpretato=new XMLSerializer().serializeToString(el);
-  diagnostica.push({codice:'akn-elemento-non-mappato',severita:'info',messaggio:`Elemento AKN non mappato: ${local}; conservato integralmente.`,percorso:id});
- }
+ if(tipo==='sconosciuto'){x.contenutoNonInterpretato=new XMLSerializer().serializeToString(el);diagnostica.push({codice:'akn-elemento-non-mappato',severita:'info',messaggio:`Elemento AKN non mappato: ${local}; conservato integralmente.`,percorso:id});}
  if(local==='hcontainer'&&el.getAttribute('name'))x.metadati={...x.metadati,nomeContenitore:el.getAttribute('name')};
- // Conserva il nome locale AKN per consentire audit e interrogazioni strutturali
- // senza confondere righe/celle con partizioni normative.
  if(['table','tr','td','th'].includes(local))x.metadati={...x.metadati,nomeElementoAkn:local,ruoloTabellare:({table:'tabella',tr:'riga',td:'cella',th:'cella-intestazione'} as Record<string,string>)[local]};
  if(['p','ref','i','b','span','eol','img','br','u','sup','sub','a','del','ins','mark'].includes(local))x.metadati={...x.metadati,categoriaAkn:'presentazione-inline'};
- if(local==='quotedText'||local==='quotedStructure'||local==='quotedBlock')x.citato=true;
+ if(['quotedText','quotedStructure','quotedBlock'].includes(local))x.citato=true;
  return x;
+}
+const NORMATIVE_TYPES=new Set<TipoPartizione>(['articolo','comma','capoverso','lettera','numero']);
+const REPEALED_MARKERS:{scope:TipoPartizione;status:string;re:RegExp}[]=[
+ {scope:'articolo',status:'abrogata',re:/^\s*(?:\(\s*)*ARTICOLO\s+(?:ABROGATO|SOPPRESSO)\b/i},
+ {scope:'comma',status:'abrogata',re:/^\s*(?:\(\s*)*COMMA\s+(?:ABROGATO|SOPPRESSO)\b/i},
+ {scope:'lettera',status:'abrogata',re:/^\s*(?:\(\s*)*LETTERA\s+(?:ABROGATA|SOPPRESSA)\b/i},
+ {scope:'numero',status:'abrogata',re:/^\s*(?:\(\s*)*NUMERO\s+(?:ABROGATO|SOPPRESSO)\b/i},
+];
+export function rilevaStatoPartizione(tipo:TipoPartizione,testo:string):string|null{const t=String(testo||''),marker=REPEALED_MARKERS.find(x=>x.scope===tipo&&x.re.test(t));return marker?(/SOPPRESS/i.test(t)?'soppressa':'abrogata'):null;}
+function testoDiscendente(n:NodoNormativo):string{return [n.rubrica||'',n.testo||'',...n.figli.map(testoDiscendente)].join(' ');}
+function classificaNodoArticolato(n:NodoNormativo,parentBlocked=false):void {
+ const markerSource=n.tipo==='articolo'?(n.figli.map(testoDiscendente).find(t=>t.trim())||testoDiscendente(n)):(n.testo||'');
+ const status=rilevaStatoPartizione(n.tipo,markerSource),cited=!!n.citato||!!n.metadati.sottoalberoCitato;
+ const group=['libro','parte','titolo','capo','sezione'].includes(n.tipo),normative=NORMATIVE_TYPES.has(n.tipo),blocked=parentBlocked||!!status||cited;
+ n.metadati={...n.metadati,classificazione:cited?'testo-citato':group?'struttura_articolato':normative?'articolato_vigente':n.tipo==='allegato'?'allegato_non_novellabile':'elemento_accessorio',statoVigenza:status||(parentBlocked?'contenuto_di_partizione_non_vigente':'vigente_non_attestato'),novellabile:normative&&!blocked,motivazioneNonNovellabile:cited?'Testo citato: non è parte dell’articolato modificabile.':status?'La fonte identifica espressamente la partizione come abrogata o soppressa.':parentBlocked?'La partizione appartiene a un contenitore abrogato o soppresso.':group?'Elemento di articolazione e navigazione, non bersaglio diretto di novella.':!normative?'Elemento documentale o accessorio, non appartenente alle partizioni novellabili.':null};
+ n.figli.forEach(c=>classificaNodoArticolato(c,blocked));
 }
 
 function stableToken(n:NodoNormativo,index:number):string {
@@ -150,58 +145,34 @@ function stableToken(n:NodoNormativo,index:number):string {
  if(t==='testo-citato')return `cit${index+1}`;
  return `${prefix[t]||t}${raw||index+1}`;
 }
-function assegnaIdStabili(n:NodoNormativo,parentSemantico='',parentInterno='atto',wrappers:{value:number}={value:0}):void {
- const counts=new Map<string,number>();
- n.figli.forEach((c,i)=>{
-  const base=stableToken(c,i); const count=(counts.get(base)||0)+1;counts.set(base,count);
-  const suffix=`${base}${count>1?`-${count}`:''}`;
-  const structural = !['elemento','atto'].includes(c.tipo);
-  // Il percorso semantico ignora i wrapper: gli articoli e i commi mantengono
-  // quindi ID compatibili (art3, art3-com2) anche quando cambia il markup AKN.
-  const nextSemantico = structural ? (parentSemantico ? `${parentSemantico}-${suffix}` : suffix) : parentSemantico;
-  // Il percorso interno include ogni nodo e rende distinguibili rami documentali
-  // paralleli che, sul piano semantico, non introducono una nuova partizione.
-  const nextInterno = `${parentInterno}/${suffix}`;
-  c.id = structural ? nextSemantico : `atto-wrapper${++wrappers.value}`;
-  c.idInterno = nextInterno;
-  if(c.citato || n.citato){ c.citato=true; c.metadati={...c.metadati,sottoalberoCitato:true}; }
-  assegnaIdStabili(c,nextSemantico,nextInterno,wrappers);
- });
+function assegnaIdStabili(n:NodoNormativo,parentSemantico='',parentInterno='atto',wrappers:{value:number}={value:0},used:Map<string,number>=new Map()):void {
+ const counts=new Map<string,number>();n.figli.forEach((c,i)=>{const base=stableToken(c,i),count=(counts.get(base)||0)+1;counts.set(base,count);const suffix=`${base}${count>1?`-${count}`:''}`,structural=!['elemento','atto'].includes(c.tipo);let next=structural?(parentSemantico?`${parentSemantico}-${suffix}`:suffix):parentSemantico;if(structural){const seen=(used.get(next)||0)+1;used.set(next,seen);if(seen>1)next=`${next}~${seen}`;}const nextInternal=`${parentInterno}/${suffix}${structural?'':`#${++wrappers.value}`}`;c.id=structural?next:`atto-wrapper${wrappers.value}`;c.idInterno=nextInternal;if(c.citato||n.citato){c.citato=true;c.metadati={...c.metadati,sottoalberoCitato:true};}assegnaIdStabili(c,next,nextInternal,wrappers,used);});
 }
-
-
 function finalize(a:AttoCanonico):AttoCanonico {
- a.radice.idInterno='atto';
- assegnaIdStabili(a.radice,'','atto');
- const ids=new Map<string,string[]>(); let count=0,chars=0;
- const walk=(n:NodoNormativo)=>{count++;chars+=n.testo.length;if(n.eId){const xs=ids.get(n.eId)||[];xs.push(n.id);ids.set(n.eId,xs);} n.figli.forEach(walk);}; walk(a.radice);
- for(const [eid,paths] of ids) if(paths.length>1){paths.forEach(p=>{const n=findNode(a.radice,p);if(n)n.eIdDuplicato=true;});a.diagnostica.push({codice:'eid-duplicato',severita:'avviso',messaggio:`eId "${eid}" presente ${paths.length} volte: conservate tutte le occorrenze.`});}
- a.indiceEid=Object.fromEntries(ids);a.statistiche={nodi:count,testoCaratteri:chars};return a;
+ a.radice.idInterno='atto';assegnaIdStabili(a.radice,'','atto');const ids=new Map<string,string[]>();let count=0,chars=0,parts=0,editable=0;
+ const walk=(n:NodoNormativo)=>{count++;chars+=n.testo.length;if(NORMATIVE_TYPES.has(n.tipo)){parts++;if(n.metadati.novellabile===true)editable++;}if(n.eId){const xs=ids.get(n.eId)||[];xs.push(n.id);ids.set(n.eId,xs);}n.figli.forEach(walk);};walk(a.radice);
+ for(const [eid,paths] of ids)if(paths.length>1){paths.forEach(p=>{const n=findNode(a.radice,p);if(n)n.eIdDuplicato=true;});a.diagnostica.push({codice:'eid-duplicato',severita:'avviso',messaggio:`eId "${eid}" presente ${paths.length} volte: conservate tutte le occorrenze.`});}
+ a.indiceEid=Object.fromEntries(ids);a.statistiche={...a.statistiche,nodi:count,testoCaratteri:chars,partizioniNormative:parts,partizioniNovellabili:editable};return a;
 }
+
 function findNode(n:NodoNormativo,id:string):NodoNormativo|null {if(n.id===id)return n;for(const c of n.figli){const x=findNode(c,id);if(x)return x;}return null;}
 export function daAkn(xml:string,options:{urn?:string|null;nomeFile?:string|null}={}):AttoCanonico {
- const doc=new DOMParser().parseFromString(xml,'application/xml'); const pe=doc.querySelector('parsererror');
- if(pe) throw new Error(`AKN/XML non valido: ${pe.textContent||'errore di parsing'}`);
- const root=doc.documentElement; if(!root) throw new Error('Documento XML vuoto.');
- const diagnostica:Diagnostica[]=[]; const seen=new Map<string,string[]>();
- const radice=xmlNode(root,'atto',diagnostica,seen);
+ const doc=new DOMParser().parseFromString(xml,'application/xml'),pe=doc.querySelector('parsererror');if(pe)throw new Error(`AKN/XML non valido: ${pe.textContent||'errore di parsing'}`);
+ const root=doc.documentElement;if(!root)throw new Error('Documento XML vuoto.');const diagnostica:Diagnostica[]=[],seen=new Map<string,string[]>();
+ const act=localName(root)==='akomaNtoso'?elementChildren(root).find(e=>['act','bill','doc'].includes(localName(e))):root;if(!act)throw new Error('Contenitore dell’atto non individuato nel documento Akoma Ntoso.');
+ const body=elementChildren(act).find(e=>['body','mainBody'].includes(localName(e)));if(!body)throw new Error('Sezione body/mainBody non individuata: impossibile isolare l’articolato in sicurezza.');
+ const radice=node('atto','atto',null,'','akn',[]),bodyChildren=elementChildren(body).filter(e=>!IGNORE.has(localName(e))&&!['num','heading'].includes(localName(e)));radice.figli=bodyChildren.map((c,i)=>xmlNode(c,`atto/body-${localName(c)}-${i+1}`,diagnostica,seen));
+ const outside=elementChildren(act).filter(e=>!['body','mainBody','meta'].includes(localName(e))).map(e=>({tipo:localName(e),testo:(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,1000),nonNovellabile:true}));
+ radice.metadati={...radice.metadati,tipoDocumentoAkn:localName(act),componentiNonNovellabili:outside};radice.figli.forEach(c=>classificaNodoArticolato(c,false));
  const byLocal=(name:string)=>Array.from(doc.getElementsByTagName('*')).find(e=>localName(e as Element)===name) as Element|undefined;
- const meta=byLocal('FRBRthis')?.getAttribute('value')||null;
- const work=byLocal('FRBRdate')?.getAttribute('date')||null;
- const title=byLocal('docTitle')?.textContent?.trim()||byLocal('publication')?.textContent?.trim()||null;
- // Il workflow è metadato del ciclo di vita e non appartiene all'albero normativo.
- // Lo conserviamo in forma strutturata sul nodo radice, senza classificarlo come partizione.
- const docKind=byLocal('bill')?'bill':byLocal('act')?'act':null;
- if(docKind)radice.metadati={...radice.metadati,tipoDocumentoAkn:docKind};
- const workflow=byLocal('workflow');
- if(workflow){
-  const events=Array.from(workflow.children).filter(e=>localName(e as Element)==='step').map(e=>{const x=e as Element;return {id:x.getAttribute('id'),date:x.getAttribute('date'),actor:x.getAttribute('actor'),outcome:x.getAttribute('outcome'),href:x.getAttribute('href')}});
-  radice.metadati={...radice.metadati,workflow:{eventi:events}};
- }
- if(!root.querySelector('body'))diagnostica.push({codice:'akn-body-assente',severita:'avviso',messaggio:'Elemento body non individuato: struttura importata senza interpretazione specifica.'});
+ const meta=byLocal('FRBRthis')?.getAttribute('value')||null,work=byLocal('FRBRdate')?.getAttribute('date')||null,title=byLocal('docTitle')?.textContent?.trim()||byLocal('publication')?.textContent?.trim()||null;
+ const workflow=byLocal('workflow');if(workflow){const events=Array.from(workflow.children).filter(e=>localName(e as Element)==='step').map(e=>{const x=e as Element;return {id:x.getAttribute('id'),date:x.getAttribute('date'),actor:x.getAttribute('actor'),outcome:x.getAttribute('outcome'),href:x.getAttribute('href')}});radice.metadati={...radice.metadati,workflow:{eventi:events}};}
  if(seen.size===0)diagnostica.push({codice:'akn-eid-assenti',severita:'info',messaggio:'Il documento non usa eId: gli identificativi XML presenti (attributo id) sono conservati separatamente e usati per gli identificativi interni.'});
- return finalize({schemaVersion:'1.0.0',id:`atto-${slug(options.urn||meta||'akn-importato')}`,identita:{urn:options.urn||null,titolo:title,tipo:null,numero:null,data:work,versione:meta},fonte:{tipo:'akn',acquisitaIl:new Date().toISOString(),...(options.nomeFile?{nomeFile:options.nomeFile}:{}),xmlOriginale:xml},profilo:structuredClone(PROFILO_STANDARD),radice,diagnostica,indiceEid:{},statistiche:{nodi:0,testoCaratteri:0}});
+ const get=(tipo:string)=>outside.find(x=>x.tipo===tipo),preface=get('preface'),preamble=get('preamble'),conclusions=get('conclusions'),attachments=get('attachments');
+ radice.metadati={...radice.metadati,sezioniDocumento:{partiIniziali:[preface,preamble].filter(Boolean).map(x=>({...x,etichetta:x!.tipo==='preamble'?'Preambolo e motivazione':'Intestazione e formula di emanazione'})),partiFinali:conclusions?[{...conclusions,etichetta:'Formula finale e sottoscrizioni'}]:[],allegati:attachments?[{...attachments,etichetta:'Allegati'}]:[]}};
+ return finalize({schemaVersion:'1.1.0',id:`atto-${slug(options.urn||meta||'akn-importato')}`,identita:{urn:options.urn||null,titolo:title,tipo:null,numero:null,data:work,versione:meta},fonte:{tipo:'akn',acquisitaIl:new Date().toISOString(),...(options.nomeFile?{nomeFile:options.nomeFile}:{}),xmlOriginale:xml},profilo:structuredClone(PROFILO_STANDARD),radice,diagnostica,indiceEid:{},statistiche:{nodiXml:doc.getElementsByTagName('*').length,nodi:0,testoCaratteri:0}});
 }
+
 export function validaModello(a:AttoCanonico):Diagnostica[] {
  const out=[...a.diagnostica];const ids=new Set<string>();
  const walk=(n:NodoNormativo)=>{if(ids.has(n.idInterno))out.push({codice:'id-interno-duplicato',severita:'errore',messaggio:`Identificativo interno duplicato: ${n.idInterno}`});ids.add(n.idInterno);n.figli.forEach(walk);};walk(a.radice);return out;

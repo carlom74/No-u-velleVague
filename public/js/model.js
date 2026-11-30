@@ -78,25 +78,14 @@ function xmlNode(el, path, diagnostica, eidSeen) {
     const childElements = elementChildren(el);
     const num = childElements.find(c => localName(c) === 'num');
     const heading = childElements.find(c => localName(c) === 'heading');
-    // Le tabelle sono contenuto documentale: non devono essere perse per effetto
-    // delle esclusioni applicate ad altri rami editoriali/presentazionali.
-    // I contenitori presentation sono normalmente esclusi dall'albero normativo.
-    // Se però racchiudono una tabella (come negli allegati comparativi), non vanno
-    // scartati: si conserva il ramo necessario a raggiungere table/tr/td/th.
-    const contieneTabella = (el) => {
-        if (['table', 'tr', 'td', 'th'].includes(localName(el)))
-            return true;
-        return elementChildren(el).some(contieneTabella);
-    };
-    const children = childElements.filter(c => ((!IGNORE.has(localName(c))) || (localName(c) === 'presentation' && contieneTabella(c)))
-        && !['num', 'heading'].includes(localName(c))).map((c, i) => xmlNode(c, `${id}/${localName(c)}-${i + 1}`, diagnostica, eidSeen));
+    const children = childElements.filter(c => !IGNORE.has(localName(c)) && !['num', 'heading'].includes(localName(c)))
+        .map((c, i) => xmlNode(c, `${id}/${localName(c)}-${i + 1}`, diagnostica, eidSeen));
     const label = num?.textContent?.replace(/\s+/g, ' ').trim() || null;
     const x = node(id, tipo, label, directText(el), 'akn', children);
     x.eId = eid;
     x.identificativoSorgente = sourceId || null;
     x.rubrica = heading?.textContent?.replace(/\s+/g, ' ').trim() || null;
-    for (const a of Array.from(el.attributes))
-        x.attributi[a.name] = a.value;
+    for (const a of Array.from(el.attributes)) x.attributi[a.name] = a.value;
     if (eid) {
         const paths = eidSeen.get(eid) || [];
         paths.push(id);
@@ -106,18 +95,42 @@ function xmlNode(el, path, diagnostica, eidSeen) {
         x.contenutoNonInterpretato = new XMLSerializer().serializeToString(el);
         diagnostica.push({ codice: 'akn-elemento-non-mappato', severita: 'info', messaggio: `Elemento AKN non mappato: ${local}; conservato integralmente.`, percorso: id });
     }
-    if (local === 'hcontainer' && el.getAttribute('name'))
-        x.metadati = { ...x.metadati, nomeContenitore: el.getAttribute('name') };
-    // Conserva il nome locale AKN per consentire audit e interrogazioni strutturali
-    // senza confondere righe/celle con partizioni normative.
-    if (['table', 'tr', 'td', 'th'].includes(local))
-        x.metadati = { ...x.metadati, nomeElementoAkn: local, ruoloTabellare: { table: 'tabella', tr: 'riga', td: 'cella', th: 'cella-intestazione' }[local] };
-    if (['p', 'ref', 'i', 'b', 'span', 'eol', 'img', 'br', 'u', 'sup', 'sub', 'a', 'del', 'ins', 'mark'].includes(local))
-        x.metadati = { ...x.metadati, categoriaAkn: 'presentazione-inline' };
-    if (local === 'quotedText' || local === 'quotedStructure' || local === 'quotedBlock')
-        x.citato = true;
+    if (local === 'hcontainer' && el.getAttribute('name')) x.metadati = { ...x.metadati, nomeContenitore: el.getAttribute('name') };
+    if (['table', 'tr', 'td', 'th'].includes(local)) x.metadati = { ...x.metadati, nomeElementoAkn: local, ruoloTabellare: { table: 'tabella', tr: 'riga', td: 'cella', th: 'cella-intestazione' }[local] };
+    if (['p', 'ref', 'i', 'b', 'span', 'eol', 'img', 'br', 'u', 'sup', 'sub', 'a', 'del', 'ins', 'mark'].includes(local)) x.metadati = { ...x.metadati, categoriaAkn: 'presentazione-inline' };
+    if (local === 'quotedText' || local === 'quotedStructure' || local === 'quotedBlock') x.citato = true;
     return x;
 }
+
+const NORMATIVE_TYPES = new Set(['articolo', 'comma', 'capoverso', 'lettera', 'numero']);
+const REPEALED_MARKERS = [
+    { re: /^\s*(?:\(\s*)*(?:ARTICOLO)\s+(?:ABROGATO|SOPPRESSO)\b/i, status: 'abrogata', scope: 'articolo' },
+    { re: /^\s*(?:\(\s*)*(?:COMMA)\s+(?:ABROGATO|SOPPRESSO)\b/i, status: 'abrogata', scope: 'comma' },
+    { re: /^\s*(?:\(\s*)*(?:LETTERA)\s+(?:ABROGATA|SOPPRESSA)\b/i, status: 'abrogata', scope: 'lettera' },
+    { re: /^\s*(?:\(\s*)*(?:NUMERO)\s+(?:ABROGATO|SOPPRESSO)\b/i, status: 'abrogata', scope: 'numero' },
+];
+export function rilevaStatoPartizione(tipo, testo) { const t=String(testo||'');const marker=REPEALED_MARKERS.find(x=>x.scope===tipo&&x.re.test(t));return marker?( /SOPPRESS/i.test(t)?'soppressa':'abrogata' ):null; }
+function ownAndDescendantText(n) { return [n.rubrica || '', n.testo || '', ...(n.figli || []).map(ownAndDescendantText)].join(' '); }
+function classifyBodyNode(n, inheritedBlocked = false) {
+    const all = ownAndDescendantText(n);
+    let status = null;
+    const markerSource = n.tipo === 'articolo'
+        ? (n.figli || []).map(c => ownAndDescendantText(c)).find(t => t.trim()) || all
+        : (n.testo || '');
+    status = rilevaStatoPartizione(n.tipo, markerSource);
+    const isCited = !!n.citato || !!n.metadati?.sottoalberoCitato;
+    const structuralGroup = ['libro', 'parte', 'titolo', 'capo', 'sezione'].includes(n.tipo);
+    const isNormative = NORMATIVE_TYPES.has(n.tipo);
+    const blocked = inheritedBlocked || !!status || isCited;
+    n.metadati = { ...n.metadati,
+        classificazione: isCited ? 'testo-citato' : structuralGroup ? 'struttura_articolato' : isNormative ? 'articolato_vigente' : n.tipo === 'allegato' ? 'allegato_non_novellabile' : 'elemento_accessorio',
+        statoVigenza: status || (inheritedBlocked ? 'contenuto_di_partizione_non_vigente' : 'vigente_non_attestato'),
+        novellabile: isNormative && !blocked && n.tipo !== 'sconosciuto',
+        motivazioneNonNovellabile: isCited ? 'Testo citato: non è parte dell’articolato modificabile.' : status ? 'La fonte identifica espressamente la partizione come abrogata o soppressa.' : inheritedBlocked ? 'La partizione appartiene a un contenitore abrogato o soppresso.' : structuralGroup ? 'Elemento di articolazione e navigazione, non bersaglio diretto di novella.' : !isNormative ? 'Elemento documentale o accessorio, non appartenente alle partizioni novellabili.' : null
+    };
+    for (const c of n.figli || []) classifyBodyNode(c, blocked);
+}
+
 function stableToken(n, index) {
     const t = n.tipo;
     let label = (n.etichetta || '').trim();
@@ -134,7 +147,7 @@ function stableToken(n, index) {
         return `cit${index + 1}`;
     return `${prefix[t] || t}${raw || index + 1}`;
 }
-function assegnaIdStabili(n, parentSemantico = '', parentInterno = 'atto', wrappers = { value: 0 }) {
+function assegnaIdStabili(n, parentSemantico = '', parentInterno = 'atto', wrappers = { value: 0 }, used = new Map()) {
     const counts = new Map();
     n.figli.forEach((c, i) => {
         const base = stableToken(c, i);
@@ -142,42 +155,44 @@ function assegnaIdStabili(n, parentSemantico = '', parentInterno = 'atto', wrapp
         counts.set(base, count);
         const suffix = `${base}${count > 1 ? `-${count}` : ''}`;
         const structural = !['elemento', 'atto'].includes(c.tipo);
-        // Il percorso semantico ignora i wrapper: gli articoli e i commi mantengono
-        // quindi ID compatibili (art3, art3-com2) anche quando cambia il markup AKN.
-        const nextSemantico = structural ? (parentSemantico ? `${parentSemantico}-${suffix}` : suffix) : parentSemantico;
-        // Il percorso interno include ogni nodo e rende distinguibili rami documentali
-        // paralleli che, sul piano semantico, non introducono una nuova partizione.
-        const nextInterno = `${parentInterno}/${suffix}`;
-        c.id = structural ? nextSemantico : `atto-wrapper${++wrappers.value}`;
+        let nextSemantico = structural ? (parentSemantico ? `${parentSemantico}-${suffix}` : suffix) : parentSemantico;
+        if (structural) {
+            const seen = (used.get(nextSemantico) || 0) + 1;
+            used.set(nextSemantico, seen);
+            if (seen > 1) nextSemantico = `${nextSemantico}~${seen}`;
+        }
+        const nextInterno = `${parentInterno}/${suffix}${structural ? '' : `#${++wrappers.value}`}`;
+        c.id = structural ? nextSemantico : `atto-wrapper${wrappers.value}`;
         c.idInterno = nextInterno;
         if (c.citato || n.citato) {
             c.citato = true;
             c.metadati = { ...c.metadati, sottoalberoCitato: true };
         }
-        assegnaIdStabili(c, nextSemantico, nextInterno, wrappers);
+        assegnaIdStabili(c, nextSemantico, nextInterno, wrappers, used);
     });
 }
 function finalize(a) {
     a.radice.idInterno = 'atto';
     assegnaIdStabili(a.radice, '', 'atto');
     const ids = new Map();
-    let count = 0, chars = 0;
-    const walk = (n) => { count++; chars += n.testo.length; if (n.eId) {
-        const xs = ids.get(n.eId) || [];
-        xs.push(n.id);
-        ids.set(n.eId, xs);
-    } n.figli.forEach(walk); };
+    let count = 0, chars = 0, partizioni = 0, novellabili = 0;
+    const walk = (n) => {
+        count++;
+        chars += n.testo.length;
+        if (NORMATIVE_TYPES.has(n.tipo)) { partizioni++; if (n.metadati?.novellabile) novellabili++; }
+        if (n.eId) { const xs = ids.get(n.eId) || []; xs.push(n.id); ids.set(n.eId, xs); }
+        n.figli.forEach(walk);
+    };
     walk(a.radice);
-    for (const [eid, paths] of ids)
-        if (paths.length > 1) {
-            paths.forEach(p => { const n = findNode(a.radice, p); if (n)
-                n.eIdDuplicato = true; });
-            a.diagnostica.push({ codice: 'eid-duplicato', severita: 'avviso', messaggio: `eId "${eid}" presente ${paths.length} volte: conservate tutte le occorrenze.` });
-        }
+    for (const [eid, paths] of ids) if (paths.length > 1) {
+        paths.forEach(p => { const n = findNode(a.radice, p); if (n) n.eIdDuplicato = true; });
+        a.diagnostica.push({ codice: 'eid-duplicato', severita: 'avviso', messaggio: `eId "${eid}" presente ${paths.length} volte: conservate tutte le occorrenze.` });
+    }
     a.indiceEid = Object.fromEntries(ids);
-    a.statistiche = { nodi: count, testoCaratteri: chars };
+    a.statistiche = { ...a.statistiche, nodi: count, testoCaratteri: chars, partizioniNormative: partizioni, partizioniNovellabili: novellabili };
     return a;
 }
+
 function findNode(n, id) { if (n.id === id)
     return n; for (const c of n.figli) {
     const x = findNode(c, id);
@@ -187,34 +202,43 @@ function findNode(n, id) { if (n.id === id)
 export function daAkn(xml, options = {}) {
     const doc = new DOMParser().parseFromString(xml, 'application/xml');
     const pe = doc.querySelector('parsererror');
-    if (pe)
-        throw new Error(`AKN/XML non valido: ${pe.textContent || 'errore di parsing'}`);
+    if (pe) throw new Error(`AKN/XML non valido: ${pe.textContent || 'errore di parsing'}`);
     const root = doc.documentElement;
-    if (!root)
-        throw new Error('Documento XML vuoto.');
+    if (!root) throw new Error('Documento XML vuoto.');
     const diagnostica = [];
     const seen = new Map();
-    const radice = xmlNode(root, 'atto', diagnostica, seen);
+    const act = localName(root) === 'akomaNtoso' ? elementChildren(root).find(e => ['act', 'bill', 'doc'].includes(localName(e))) : root;
+    if (!act) throw new Error('Contenitore dell’atto non individuato nel documento Akoma Ntoso.');
+    const body = elementChildren(act).find(e => ['body', 'mainBody'].includes(localName(e)));
+    if (!body) throw new Error('Sezione body/mainBody non individuata: impossibile isolare l’articolato in sicurezza.');
+    const radice = node('atto', 'atto', null, '', 'akn', []);
+    const bodyChildren = elementChildren(body).filter(e => !IGNORE.has(localName(e)) && !['num', 'heading'].includes(localName(e)));
+    radice.figli = bodyChildren.map((c, i) => xmlNode(c, `atto/body-${localName(c)}-${i + 1}`, diagnostica, seen));
+    radice.metadati = { ...radice.metadati, tipoDocumentoAkn: localName(act), componentiNonNovellabili: elementChildren(act).filter(e => !['body', 'mainBody', 'meta'].includes(localName(e))).map(e => ({ tipo: localName(e), testo: (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 1000), nonNovellabile: true })) };
+    for (const c of radice.figli) classifyBodyNode(c, false);
     const byLocal = (name) => Array.from(doc.getElementsByTagName('*')).find(e => localName(e) === name);
     const meta = byLocal('FRBRthis')?.getAttribute('value') || null;
     const work = byLocal('FRBRdate')?.getAttribute('date') || null;
     const title = byLocal('docTitle')?.textContent?.trim() || byLocal('publication')?.textContent?.trim() || null;
-    // Il workflow è metadato del ciclo di vita e non appartiene all'albero normativo.
-    // Lo conserviamo in forma strutturata sul nodo radice, senza classificarlo come partizione.
-    const docKind = byLocal('bill') ? 'bill' : byLocal('act') ? 'act' : null;
-    if (docKind)
-        radice.metadati = { ...radice.metadati, tipoDocumentoAkn: docKind };
     const workflow = byLocal('workflow');
     if (workflow) {
-        const events = Array.from(workflow.children).filter(e => localName(e) === 'step').map(e => { const x = e; return { id: x.getAttribute('id'), date: x.getAttribute('date'), actor: x.getAttribute('actor'), outcome: x.getAttribute('outcome'), href: x.getAttribute('href') }; });
+        const events = elementChildren(workflow).filter(e => localName(e) === 'step').map(x => ({ id: x.getAttribute('id'), date: x.getAttribute('date'), actor: x.getAttribute('actor'), outcome: x.getAttribute('outcome'), href: x.getAttribute('href') }));
         radice.metadati = { ...radice.metadati, workflow: { eventi: events } };
     }
-    if (!root.querySelector('body'))
-        diagnostica.push({ codice: 'akn-body-assente', severita: 'avviso', messaggio: 'Elemento body non individuato: struttura importata senza interpretazione specifica.' });
-    if (seen.size === 0)
-        diagnostica.push({ codice: 'akn-eid-assenti', severita: 'info', messaggio: 'Il documento non usa eId: gli identificativi XML presenti (attributo id) sono conservati separatamente e usati per gli identificativi interni.' });
-    return finalize({ schemaVersion: '1.0.0', id: `atto-${slug(options.urn || meta || 'akn-importato')}`, identita: { urn: options.urn || null, titolo: title, tipo: null, numero: null, data: work, versione: meta }, fonte: { tipo: 'akn', acquisitaIl: new Date().toISOString(), ...(options.nomeFile ? { nomeFile: options.nomeFile } : {}), xmlOriginale: xml }, profilo: structuredClone(PROFILO_STANDARD), radice, diagnostica, indiceEid: {}, statistiche: { nodi: 0, testoCaratteri: 0 } });
+    if (seen.size === 0) diagnostica.push({ codice: 'akn-eid-assenti', severita: 'info', messaggio: 'Il documento non usa eId: gli identificativi XML presenti (attributo id) sono conservati separatamente e usati per gli identificativi interni.' });
+    const components = radice.metadati.componentiNonNovellabili || [];
+    const preface = components.find(x => x.tipo === 'preface');
+    const preamble = components.find(x => x.tipo === 'preamble');
+    const conclusions = components.find(x => x.tipo === 'conclusions');
+    const attachments = components.find(x => x.tipo === 'attachments');
+    radice.metadati.sezioniDocumento = {
+        partiIniziali: [preface, preamble].filter(Boolean).map(x => ({ ...x, etichetta: x.tipo === 'preamble' ? 'Preambolo e motivazione' : 'Intestazione e formula di emanazione' })),
+        partiFinali: [conclusions].filter(Boolean).map(x => ({ ...x, etichetta: 'Formula finale e sottoscrizioni' })),
+        allegati: [attachments].filter(Boolean).map(x => ({ ...x, etichetta: 'Allegati' }))
+    };
+    return finalize({ schemaVersion: '1.1.0', id: `atto-${slug(options.urn || meta || 'akn-importato')}`, identita: { urn: options.urn || null, titolo: title, tipo: null, numero: null, data: work, versione: meta }, fonte: { tipo: 'akn', acquisitaIl: new Date().toISOString(), ...(options.nomeFile ? { nomeFile: options.nomeFile } : {}), xmlOriginale: xml }, profilo: structuredClone(PROFILO_STANDARD), radice, diagnostica, indiceEid: {}, statistiche: { nodiXml: Array.from(doc.getElementsByTagName('*')).length, nodi: 0, testoCaratteri: 0 } });
 }
+
 export function validaModello(a) {
     const out = [...a.diagnostica];
     const ids = new Set();
