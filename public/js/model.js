@@ -78,11 +78,11 @@ function xmlNode(el, path, diagnostica, eidSeen) {
     const childElements = elementChildren(el);
     const num = childElements.find(c => localName(c) === 'num');
     const heading = childElements.find(c => localName(c) === 'heading');
-    const children = childElements.filter(c => !IGNORE.has(localName(c)) && !['num', 'heading'].includes(localName(c)))
+    let children = childElements.filter(c => !IGNORE.has(localName(c)) && !['num', 'heading'].includes(localName(c)))
         .map((c, i) => xmlNode(c, `${id}/${localName(c)}-${i + 1}`, diagnostica, eidSeen));
     let label = num?.textContent?.replace(/\s+/g, ' ').trim() || null;
     let bodyText = directText(el);
-    let headingText = heading?.textContent?.replace(/\s+/g, ' ').trim() || null;
+    let headingText = heading?.textContent?.replace(/[\r\n\t]+/g, ' ').trim() || null;
     const insertedParagraph = local === 'paragraph' && !label && /^\s*\(\(\s*\d+(?:-[a-z]+)?\s*\./i.test(bodyText);
     if (insertedParagraph) {
         const m = /^\s*\(\(\s*(\d+(?:-[a-z]+)?)\.\s*/i.exec(bodyText);
@@ -105,14 +105,40 @@ function xmlNode(el, path, diagnostica, eidSeen) {
             children.push(para);
         }
     }
-    // ((29)) isolato è un richiamo/marker di aggiornamento, non un comma.
-    if (local === 'paragraph' && /^\s*\(\(\s*\d+\s*\)\)\s*$/.test(bodyText)) tipo = 'elemento';
-    const x = node(id, tipo, label, bodyText, 'akn', children);
+    // L'apparato AGGIORNAMENTO è contenuto documentale, non una partizione normativa.
+    const updateMatch = local === 'paragraph' ? /^\s*-{3,}\s*AGGIORNAMENTO\s*\((\d+)\)\s*([\s\S]*)$/i.exec(bodyText) : null;
+    const referenceMatch = local === 'paragraph' ? /^\s*\(\(\s*(\d+)\s*\)\)\s*$/.exec(bodyText) : null;
+    if (updateMatch) tipo = 'nota-aggiornamento';
+    if (referenceMatch) tipo = 'richiamo-aggiornamento';
+    const x = node(id, tipo, label, updateMatch ? updateMatch[2].trim() : bodyText, 'akn', children);
     x.eId = eid;
     x.identificativoSorgente = sourceId || null;
-    x.rubrica = headingText;
+    x.metadati = { ...x.metadati, idModelloSorgente: id };
+    x.rubrica = local === 'chapter' ? headingText : (headingText ? cleanLabel(headingText) : null);
     if (insertedParagraph || headingInserted) x.metadati = { ...x.metadati, inserito: true, origineInserimento: headingInserted ? 'akn-heading-ins' : 'akn-paragraph-ins', marcatoriNormattiva: '((...))' };
-    if (tipo === 'elemento' && local === 'paragraph') x.metadati = { ...x.metadati, marcatoreAggiornamento: true, nonNovellabile: true };
+    if (updateMatch) x.metadati = { ...x.metadati, tipoContenuto: 'nota_aggiornamento', numeroAggiornamento: updateMatch[1], nonNovellabile: true, classificazione: 'apparato_aggiornamenti' };
+    if (referenceMatch) x.metadati = { ...x.metadati, tipoContenuto: 'richiamo_aggiornamento', numeroAggiornamento: referenceMatch[1], nonNovellabile: true, classificazione: 'apparato_aggiornamenti' };
+    if (local === 'paragraph' && !label && !updateMatch && !referenceMatch && /^\s*AGGIORNAMENTO\s*\((\d+)\)/i.test(bodyText)) {
+        const m = /^\s*AGGIORNAMENTO\s*\((\d+)\)\s*([\s\S]*)$/i.exec(bodyText);
+        tipo = 'nota-aggiornamento'; x.tipo = tipo; x.testo = m?.[2]?.trim() || bodyText;
+        x.metadati = { ...x.metadati, tipoContenuto: 'nota_aggiornamento', numeroAggiornamento: m?.[1] || null, nonNovellabile: true, classificazione: 'apparato_aggiornamenti' };
+    }
+    if (local === 'article') {
+        const notes = children.filter(c => c.tipo === 'nota-aggiornamento').map(c => ({ id: c.id, numero: c.metadati.numeroAggiornamento || null, testo: c.testo, fonte: 'Normattiva', richiamata: false }));
+        const refs = children.filter(c => c.tipo === 'richiamo-aggiornamento').map(c => ({ id: c.id, numero: c.metadati.numeroAggiornamento || null, testoOriginale: c.testo }));
+        const byNumber = new Map(notes.filter(n => n.numero).map(n => [String(n.numero), n]));
+        refs.forEach(r => { const note = byNumber.get(String(r.numero)); if (note) note.richiamata = true; });
+        const inlineRefs = [];
+        const collectRefs = n => {
+            const re = /\(\(\s*(\d+)\s*\)\)/g; let m;
+            while ((m = re.exec(n.testo || ''))) inlineRefs.push({ nodoId: n.id, numero: m[1], marcatore: m[0] });
+            (n.figli || []).forEach(collectRefs);
+        };
+        children.filter(c => !['nota-aggiornamento','richiamo-aggiornamento'].includes(c.tipo)).forEach(collectRefs);
+        inlineRefs.forEach(r => { const note = byNumber.get(String(r.numero)); if (note) note.richiamata = true; });
+        x.metadati = { ...x.metadati, noteAggiornamento: notes, richiamiAggiornamento: [...refs, ...inlineRefs], apparatoAggiornamenti: { conteggioNote: notes.length, conteggioRichiami: refs.length + inlineRefs.length } };
+        x.figli = children.filter(c => !['nota-aggiornamento','richiamo-aggiornamento'].includes(c.tipo));
+    }
     for (const a of Array.from(el.attributes)) x.attributi[a.name] = a.value;
     if (eid) {
         const paths = eidSeen.get(eid) || [];
@@ -144,10 +170,10 @@ function ownAndDescendantText(n) { return [n.rubrica || '', n.testo || '', ...(n
 function classifyBodyNode(n, inheritedBlocked = false) {
     const all = ownAndDescendantText(n);
     let status = null;
-    const markerSource = ['articolo', 'titolo', 'capo'].includes(n.tipo)
-        ? (n.figli || []).map(c => ownAndDescendantText(c)).find(t => t.trim()) || all
-        : (n.testo || '');
-    status = rilevaStatoPartizione(n.tipo, markerSource);
+    const markerCandidates = ['articolo', 'titolo', 'capo'].includes(n.tipo)
+        ? [n.etichetta || '', n.rubrica || '', n.testo || '', ...(n.figli || []).map(c => ownAndDescendantText(c))]
+        : [n.testo || ''];
+    status = markerCandidates.map(t => rilevaStatoPartizione(n.tipo, t)).find(Boolean) || null;
     const isCited = !!n.citato || !!n.metadati?.sottoalberoCitato;
     const structuralGroup = ['libro', 'parte', 'titolo', 'capo', 'sezione'].includes(n.tipo);
     const isNormative = NORMATIVE_TYPES.has(n.tipo);
@@ -156,7 +182,7 @@ function classifyBodyNode(n, inheritedBlocked = false) {
     n.metadati = { ...n.metadati,
         classificazione: isCited ? 'testo-citato' : structuralGroup ? 'struttura_articolato' : isNormative ? 'articolato_vigente' : n.tipo === 'allegato' ? 'allegato_non_novellabile' : 'elemento_accessorio',
         statoVigenza: status || (inheritedBlocked ? 'contenuto_di_partizione_non_vigente' : 'vigente_non_attestato'),
-        novellabile: isNormative && !blocked && n.tipo !== 'sconosciuto',
+        novellabile: (isNormative || isAbrogableContainer) && !blocked,
         motivazioneNonNovellabile: isCited ? 'Testo citato: non è parte dell’articolato modificabile.' : status ? 'La fonte identifica espressamente la partizione come abrogata o soppressa.' : inheritedBlocked ? 'La partizione appartiene a un contenitore abrogato o soppresso.' : structuralGroup && !isAbrogableContainer ? 'Elemento di articolazione e navigazione: è novellabile la rubrica, non il contenitore.' : !isNormative && !isAbrogableContainer ? 'Elemento documentale o accessorio, non appartenente alle partizioni novellabili.' : null
     };
     for (const c of n.figli || []) classifyBodyNode(c, blocked);
@@ -205,11 +231,17 @@ function assegnaIdStabili(n, parentSemantico = '', parentInterno = 'atto', wrapp
 function finalize(a) {
     a.radice.idInterno = 'atto';
     assegnaIdStabili(a.radice, '', 'atto');
+    const sourceToStable = new Map();
+    const collectStable = n => { if (n.metadati?.idModelloSorgente) sourceToStable.set(n.metadati.idModelloSorgente, n.id); (n.figli || []).forEach(collectStable); };
+    collectStable(a.radice);
+    const remapReferences = n => { if (Array.isArray(n.metadati?.richiamiAggiornamento)) n.metadati.richiamiAggiornamento = n.metadati.richiamiAggiornamento.map(r => r.nodoId ? { ...r, nodoId: sourceToStable.get(r.nodoId) || r.nodoId } : r); (n.figli || []).forEach(remapReferences); };
+    remapReferences(a.radice);
     const ids = new Map();
-    let count = 0, chars = 0, partizioni = 0, novellabili = 0;
+    let count = 0, chars = 0, apparatusChars = 0, partizioni = 0, novellabili = 0;
     const walk = (n) => {
         count++;
         chars += n.testo.length;
+        apparatusChars += (n.metadati?.noteAggiornamento || []).reduce((sum, note) => sum + String(note.testo || '').length, 0);
         if (NORMATIVE_TYPES.has(n.tipo)) { partizioni++; if (n.metadati?.novellabile) novellabili++; }
         if (n.eId) { const xs = ids.get(n.eId) || []; xs.push(n.id); ids.set(n.eId, xs); }
         n.figli.forEach(walk);
@@ -220,8 +252,43 @@ function finalize(a) {
         a.diagnostica.push({ codice: 'eid-duplicato', severita: 'avviso', messaggio: `eId "${eid}" presente ${paths.length} volte: conservate tutte le occorrenze.` });
     }
     a.indiceEid = Object.fromEntries(ids);
-    a.statistiche = { ...a.statistiche, nodi: count, testoCaratteri: chars, partizioniNormative: partizioni, partizioniNovellabili: novellabili };
+    a.statistiche = { ...a.statistiche, nodi: count, testoCaratteri: chars, testoApparatoCaratteri: apparatusChars, partizioniNormative: partizioni, partizioniNovellabili: novellabili };
     return a;
+}
+
+function cleanLabel(value) { return String(value || '').replace(/\s+/g, ' ').trim(); }
+function splitTitleChapterHeading(headingText) {
+    const raw = String(headingText || '').replace(/[\r\n\t]+/g, ' ').trim();
+    const match = /\s{2,}CAPO\s+([IVXLCDM]+(?:-[A-Z]+)?)\b\s*/i.exec(raw);
+    if (!match) return { titleRubric: cleanLabel(raw) || null, capoLabel: null, capoRubric: null };
+    return { titleRubric: cleanLabel(raw.slice(0, match.index)) || null, capoLabel: `CAPO ${match[1]}`, capoRubric: cleanLabel(raw.slice(match.index + match[0].length)) || null };
+}
+function buildBodyHierarchy(elements, diagnostica, seen) {
+    const parsed = elements.map((el, i) => xmlNode(el, `atto/body-${localName(el)}-${i + 1}`, diagnostica, seen));
+    const out = []; let currentTitle = null;
+    for (let i = 0; i < parsed.length; i++) {
+        const n = parsed[i];
+        if (n.tipo !== 'capo') { out.push(n); currentTitle = null; continue; }
+        const num = cleanLabel(n.etichetta);
+        if (/^TITOLO\s+/i.test(num)) {
+            const split = splitTitleChapterHeading(n.rubrica);
+            const title = node(`${n.id}/titolo-ricostruito`, 'titolo', num.replace(/[.\s]+$/, ''), '', 'akn-ricostruito', []);
+            title.rubrica = split.titleRubric || n.rubrica;
+            title.metadati = { ...title.metadati, ricostruitoDaChapter: true, identificativoContenitoreOrigine: n.identificativoSorgente, classificazione: 'struttura_articolato' };
+            if (split.capoLabel) {
+                n.tipo = 'capo'; n.etichetta = split.capoLabel; n.rubrica = split.capoRubric;
+                n.metadati = { ...n.metadati, ricostruitoDaChapter: true, livelloOriginale: 'chapter', classificazione: 'struttura_articolato' };
+                title.figli.push(n);
+            } else {
+                title.figli.push(...n.figli);
+                title.metadati = { ...title.metadati, capitoloOrigineSenzaCapo: true };
+            }
+            out.push(title); currentTitle = title; continue;
+        }
+        if (/^CAPO\s+/i.test(num) && currentTitle) { n.rubrica = cleanLabel(n.rubrica); currentTitle.figli.push(n); continue; }
+        n.rubrica = cleanLabel(n.rubrica); out.push(n); currentTitle = null;
+    }
+    return out;
 }
 
 function findNode(n, id) { if (n.id === id)
@@ -244,7 +311,7 @@ export function daAkn(xml, options = {}) {
     if (!body) throw new Error('Sezione body/mainBody non individuata: impossibile isolare l’articolato in sicurezza.');
     const radice = node('atto', 'atto', null, '', 'akn', []);
     const bodyChildren = elementChildren(body).filter(e => !IGNORE.has(localName(e)) && !['num', 'heading'].includes(localName(e)));
-    radice.figli = bodyChildren.map((c, i) => xmlNode(c, `atto/body-${localName(c)}-${i + 1}`, diagnostica, seen));
+    radice.figli = buildBodyHierarchy(bodyChildren, diagnostica, seen);
     radice.metadati = { ...radice.metadati, tipoDocumentoAkn: localName(act), componentiNonNovellabili: elementChildren(act).filter(e => !['body', 'mainBody', 'meta'].includes(localName(e))).map(e => ({ tipo: localName(e), testo: (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 1000), nonNovellabile: true })) };
     for (const c of radice.figli) classifyBodyNode(c, false);
     const byLocal = (name) => Array.from(doc.getElementsByTagName('*')).find(e => localName(e) === name);

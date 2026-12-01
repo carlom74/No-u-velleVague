@@ -1,0 +1,900 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:eli="http://data.europa.eu/eli/ontology#" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:gu="http://www.gazzettaufficiale.it/eli/" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:na="http://www.normattiva.it/eli/" xmlns:nakn="http://normattiva.it/akn/vocabulary" xmlns:nrdfa="http://www.normattiva.it/rdfa/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfa="http://www.w3.org/1999/xhtml#"><act><body><chapter eId="chp_I">
+                <num>TITOLO I</num>
+                <heading>MISURE PER LA CRESCITA ECONOMICA  CAPO I MISURE PER IL SOSTEGNO ALLE IMPRESE</heading>
+                <article eId="art_1">
+                    <num>Art. 1.</num>
+                    <heading>(Rafforzamento del Fondo di garanzia per le piccole e medie imprese)</heading>
+                    <paragraph eId="art_1__para_1">
+                        <num>1.</num>
+                        <list>
+                            <intro eId="art_1__para_1__intro_1">
+                                <p>Al fine di migliorare l'efficacia degli interventi del Fondo di garanzia per le piccole e medie imprese di cui all'<ref eId="content__ref_4" href="/akn/it/act/legge/stato/1996-12-23/662/!main#art_2-com100-leta">articolo 2, comma 100, lettera a), della legge 23 dicembre 1996, n. 662</ref>, con decreto del Ministro dello sviluppo economico, di concerto con il Ministro dell'economia e delle finanze, sono adottate, entro 30 giorni dall'entrata in vigore del presente decreto e nel rispetto degli equilibri di finanza pubblica, specifiche disposizioni volte a: 
+ </p>
+                            </intro>
+                            <point eId="art_1__para_1.__point_a">
+                                <num>a)</num>
+                                <content>
+                                    <p>assicurare un piu' ampio accesso al credito da parte delle piccole e medie imprese, anche tramite: 
+ 1. l'aggiornamento, in funzione del ciclo economico e dell'andamento del mercato finanziario e creditizio, dei criteri di valutazione delle imprese ai fini dell'accesso alla garanzia del Fondo e della misura dell'accantonamento a titolo di coefficiente di rischio; 
+ 2. l'incremento, sull'intero territorio nazionale, della misura massima della garanzia diretta concessa dal Fondo fino all'80 per cento dell'ammontare dell'operazione finanziaria, con riferimento alle "operazioni di anticipazione di credito, senza cessione dello stesso, verso imprese che vantano crediti nei confronti di pubbliche amministrazioni" e alle "operazioni finanziarie di durata non inferiore a 36 mesi" di cui, rispettivamente, agli articoli 4 e 5 del decreto del Ministro dello sviluppo economico, di concerto con il Ministro dell'economia e delle finanze, 26 giugno 2012, pubblicato nella Gazzetta Ufficiale 20 agosto 2012, n. 193, fermi restando gli ulteriori limiti nonche' i requisiti e le procedure previsti dai medesimi articoli; la misura massima di copertura della garanzia diretta di cui al presente numero si applica anche alle operazioni in favore di imprese ubicate in aree di crisi definite dall'<ref eId="content__ref_5" href="/akn/it/act/decretoLegge/stato/2012-06-22/83/!main#art_27">articolo 27 del decreto-legge 22 giugno 2012, n. 83</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_6" href="/akn/it/act/legge/stato/2012-08-07/134/!main">legge 7 agosto 2012, n. 134</ref>, nonche' alle operazioni garantite a valere sulla sezione speciale di cui all'articolo 2, comma 2, del decreto del Ministro delle infrastrutture e dei trasporti 27 luglio 2009, pubblicato nella Gazzetta Ufficiale n. 233 del 7 ottobre 2009; 
+ <ins eId="ins_1">((2-bis. la concessione della garanzia del Fondo su operazioni finanziarie comunque finalizzate all'attivita' d'impresa di cui all'articolo 1, comma 3-bis, del decreto legislativo 11 febbraio 2010, n. 22, di durata non inferiore a 36 mesi, di cui all'articolo 5 del decreto del Ministro dello sviluppo economico 26 giugno 2012, pubblicato nella Gazzetta Ufficiale n. 193 del 20 agosto 2012; la garanzia copre fino al 70 per cento dell'ammontare dell'esposizione per capitale, interessi, contrattuali e di mora. A tal fine, nell'ambito delle risorse disponibili sul Fondo e' costituita una riserva fino a 100 milioni di euro, in relazione alla quale non si applica il limite di cui al comma 4 del presente articolo; per l'accesso a tale riserva, le imprese beneficiarie devono comprovare di essere piccole e medie imprese e il rilascio del titolo concessorio))</ins>; 
+ 3. la semplificazione delle procedure e delle modalita' di presentazione delle richieste attraverso un maggior ricorso a modalita' telematiche di ammissione alla garanzia e di gestione delle relative pratiche; 
+ 4. misure volte a garantire l'effettivo trasferimento dei vantaggi della garanzia pubblica alle piccole e medie imprese beneficiarie dell'intervento; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_b">
+                                <num>b)</num>
+                                <content>
+                                    <p>limitare il rilascio della garanzia diretta, ai sensi dell'articolo 2 del regolamento di cui al <ref eId="content__ref_7" href="/akn/it/act/decreto/ministero.industria.commercio.artigianato/1999-05-31/248/!main">decreto del Ministro dell'industria, del commercio e dell'artigianato 31 maggio 1999, n. 248</ref>, e successive modificazioni, da parte del Fondo alle operazioni finanziarie di nuova concessione ed erogazione, escludendo la possibilita' di garantire operazioni finanziarie gia' deliberate dai soggetti finanziatori alla data di presentazione della richiesta di garanzia, salvo che le stesse non siano condizionate, nella loro esecutivita', all'acquisizione della garanzia da parte del Fondo. 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_b-bis">
+                                <num>b-bis)</num>
+                                <content>
+                                    <p>prevedere specifici criteri di valutazione ai fini dell'ammissione alla garanzia del Fondo da parte delle imprese sociali di cui al <ref eId="content__ref_8" href="/akn/it/act/decretoLegislativo/stato/2006-03-24/155/!main">decreto legislativo 24 marzo 2006, n. 155</ref>, nonche' delle cooperative sociali di cui alla <ref eId="content__ref_9" href="/akn/it/act/legge/stato/1991-11-08/381/!main">legge 8 novembre 1991, n. 381</ref>; 
+</p>
+                                </content>
+                            </point>
+                        </list>
+                    </paragraph>
+                    <paragraph eId="art_1__para_2">
+                        <num>2.</num>
+                        <content>
+                            <p>Le condizioni di ammissibilita' e le disposizioni di carattere generale di cui all'<ref eId="content__ref_10" href="/akn/it/act/decreto/ministero.industria.commercio.artigianato/1999-05-31/248/!main#art_13">articolo 13 del decreto del Ministro dell'industria, del commercio e dell'artigianato 31 maggio 1999, n. 248</ref>, sono approvate con decreto del Ministro dello sviluppo economico, sentito il Ministro dell'economia e delle finanze. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_1__para_3">
+                        <num>3.</num>
+                        <content>
+                            <p>COMMA SOPPRESSO DALLA <ref eId="content__ref_11" href="/akn/it/act/legge/stato/2013-08-09/98/!main">L. 9 AGOSTO 2013, N. 98</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_1__para_4">
+                        <num>4.</num>
+                        <content>
+                            <p>Al comma 3, ultimo periodo, dell'<ref eId="content__ref_12" href="/akn/it/act/decretoLegge/stato/2011-12-06/201/!main#art_39">articolo 39 del decreto-legge 6 dicembre 2011, n. 201</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_13" href="/akn/it/act/legge/stato/2011-12-22/214/!main">legge 22 dicembre 2011, n. 214</ref>, le parole: "all'80 per cento" sono sostituite dalle seguenti: "al 50 per cento". 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_1__para_5">
+                        <num>5.</num>
+                        <content>
+                            <p>PERIODO SOPPRESSO DALLA <ref eId="content__ref_14" href="/akn/it/act/legge/stato/2013-08-09/98/!main">L. 9 AGOSTO 2013, N. 98</ref>. All'<ref eId="content__ref_15" href="/akn/it/act/decretoLegge/stato/2011-12-06/201/!main#art_39-com4">articolo 39, comma 4, del decreto-legge 6 dicembre 2011, n. 201</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_16" href="/akn/it/act/legge/stato/2011-12-22/214/!main">legge 22 dicembre 2011, n. 214</ref>, e successive modificazioni, le parole: "nonche' alle grandi imprese limitatamente ai soli finanziamenti erogati con la partecipazione di Cassa depositi e prestiti, secondo quanto previsto e nei limiti di cui all'<ref eId="content__ref_17" href="/akn/it/act/decretoLegge/stato/2011-05-13/70/!main#art_8-com5-letb">articolo 8, comma 5, lettera b), del decreto-legge 13 maggio 2011, n. 70</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_18" href="/akn/it/act/legge/stato/2011-07-12/106/!main">legge 12 luglio 2011, n. 106</ref>" sono soppresse. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_1__para_5-bis">
+                        <num>5-bis.</num>
+                        <content>
+                            <p>Nell'ambito delle risorse del Fondo di cui al comma 1 e previa adozione di un apposito decreto del Ministro dello sviluppo economico, da adottare di concerto con il Ministro dell'economia e delle finanze, gli interventi ivi previsti sono estesi ai professionisti iscritti agli ordini professionali e a quelli aderenti alle associazioni professionali iscritte nell'elenco tenuto dal Ministero dello sviluppo economico ai sensi della <ref eId="content__ref_19" href="/akn/it/act/legge/stato/2013-01-14/4/!main">legge 14 gennaio 2013, n. 4</ref>, e in possesso dell'attestazione rilasciata ai sensi della medesima <ref eId="content__ref_20" href="/akn/it/act/legge/stato/2013/4/!main">legge n. 4 del 2013</ref>. Con il decreto di cui al primo periodo sono determinate le modalita' di attuazione del presente comma, prevedendo in particolare un limite massimo di assorbimento delle risorse del Fondo non superiore al 5 per cento delle risorse stesse. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_1__para_5-ter">
+                        <num>5-ter.</num>
+                        <content>
+                            <p>Al fondo di garanzia a favore delle piccole e medie imprese di cui all'articolo 2, colma 100, <ref eId="content__ref_21" href="/akn/it/act/legge/stato/1996-12-23/662/!main#art_leta">lettera a), della legge 23 dicembre 1996, n. 662</ref>, e successive modificazioni, possono affluire, previa assegnazione all'entrata del bilancio dello Stato, contributi su base volontaria per essere destinati alla microimprenditorialita' ai sensi e secondo le modalita' di cui all'<ref eId="content__ref_22" href="/akn/it/act/decretoLegge/stato/2011-12-06/201/!main#art_39-com7bis">articolo 39, comma 7-bis, del decreto-legge 6 dicembre 2011, n. 201</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_23" href="/akn/it/act/legge/stato/2011-12-22/214/!main">legge 22 dicembre 2011, n. 214</ref>. Con decreto del Ministero dell'economia e delle finanze, da adottare entro novanta giorni dalla data di entrata in vigore della legge di conversione del presente decreto, sono definite le modalita' di attuazione del presente comma nonche' le modalita' di contribuzione da parte di enti, associazioni, societa' o singoli cittadini al predetto fondo di garanzia di cui all'<ref eId="content__ref_24" href="/akn/it/act/legge/stato/1996/662/!main#art_2-com100-leta">articolo 2, comma 100, lettera a), della legge n. 662 del 1996</ref>. </p>
+                        </content>
+                    </paragraph>
+                </article>
+                <article eId="art_12-bis">
+                    <num>Art. 12-bis.</num>
+                    <heading>
+                        <ins eId="ins_29">(( (Sostegno alle imprese creditrici dei comuni dissestati) 
+ 
+ 1. All'articolo 1 del decreto-legge 8 aprile 2013, n. 35, convertito, con modificazioni, dalla legge 6 giugno 2013, n. 64, e' aggiunto, in fine, il seguente comma: 
+ "17-sexies. Al fine di sostenere la grave situazione delle imprese creditrici dei comuni dissestati e di ridare impulso ai relativi sistemi produttivi locali, una quota annua fino all'importo massimo di 100 milioni di euro dell'autorizzazione di spesa di cui al comma 10 della 'Sezione per assicurare la liquidita' per pagamenti dei debiti certi, liquidi ed esigibili degli enti locali; non erogata dalla Cassa depositi e prestiti negli anni 2013 e 2014, e' destinata a favore dei comuni che hanno deliberato il dissesto finanziario nei ventiquattro mesi precedenti alla data di entrata in vigore del presente decreto e che hanno aderito alla procedura semplificata prevista dall'articolo 258 del testo unico di cui al decreto legislativo 18 agosto 2000, n. 267, previa apposita istanza dell'ente interessato. Tali somme sono messe a disposizione dell'organo straordinario di liquidazione, che provvede al pagamento dei debiti commerciali al 31 dicembre 2012, ad eccezione dei debiti fuori bilancio non riconosciuti ai sensi dell'articolo 194 del testo unico di cui al decreto legislativo 18 agosto 2000, n. 267, entro la medesima data, con le modalita' di cui al citato articolo 258, nei limiti dell'anticipazione erogata, entro centoventi giorni dalla disponibilita' delle risorse. Con decreto del Ministro dell'interno, di concerto con il Ministro dell'economia e delle finanze, sono stabiliti i criteri e le modalita' per il riparto e l'attribuzione della somma stanziata tra gli enti beneficiari e la relativa restituzione, ai sensi del comma 13. Dall'attuazione del presente comma non devono derivare nuovi o maggiori oneri per la finanza pubblica"))</ins>
+                    </heading>
+                </article>
+            </chapter><chapter eId="chp_II">
+                <num>CAPO II</num>
+                <heading>MISURE PER IL POTENZIAMENTO DELL'AGENDA DIGITALE ITALIANA</heading>
+                <article eId="art_13">
+                    <num>Art. 13.</num>
+                    <heading>(Governance dell'Agenda digitale Italiana)</heading>
+                    <paragraph eId="art_13__para_1">
+                        <num>1.</num>
+                        <content>
+                            <p>Il <ref eId="content__ref_141" href="/akn/it/act/decretoLegge/stato/2012-02-09/5/!main#art_47-com2">comma 2 dell'articolo 47 del decreto-legge 9 febbraio 2012, n. 5</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_142" href="/akn/it/act/legge/stato/2012-04-04/35/!main">legge 4 aprile 2012 n. 35</ref> e' sostituito dal seguente: 
+ "2. E' istituita la cabina di regia per l'attuazione dell'agenda digitale italiana, presieduta dal Presidente del Consiglio dei Ministri o da un suo delegato e composta dal Ministro dello sviluppo economico, dal Ministro per la pubblica amministrazione e la semplificazione, dal Ministro per la coesione territoriale, dal Ministro dell'istruzione, dell'universita' e della ricerca, dal Ministro della salute, dal Ministro dell'economia e delle finanze, dal Ministro delle politiche agricole alimentari e forestali, da un Presidente di regione e da un Sindaco designati dalla Conferenza Unificata. La cabina di regia e' integrata dai Ministri interessati alla trattazione di specifiche questioni. La cabina di regia presenta al Parlamento, entro novanta giorni dall'entrata in vigore del presente decreto, avvalendosi anche dell'Agenzia per l'Italia digitale e delle amministrazioni rappresentate nella cabina di regia, un quadro complessivo delle norme vigenti, dei programmi avviati e del loro stato di avanzamento e delle risorse disponibili che costituiscono nel loro insieme l'agenda digitale. Nell'ambito della cabina di regia e' istituito con decreto del Presidente del Consiglio dei Ministri il Tavolo permanente per l'innovazione e l'agenda digitale italiana, organismo consultivo permanente composto da esperti in materia di innovazione tecnologica e da esponenti delle imprese private e delle universita', presieduto dal Commissario del Governo per l'attuazione dell'agenda digitale posto a capo di una struttura di missione per l'attuazione dell'agenda digitale istituita presso la Presidenza del Consiglio dei Ministri. All'istituzione della cabina di regia di cui al presente comma si provvede con le risorse umane, strumentali e finanziarie disponibili a legislazione vigente e, comunque, senza nuovi o maggiori oneri per la finanza pubblica." 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_13__para_1-bis">
+                        <num>1-bis.</num>
+                        <content>
+                            <p>Alla <ref eId="content__ref_143" href="/akn/it/act/decretoLegge/stato/2012-02-09/5/!main#art_47-com2bis-letf">lettera f) del comma 2-bis dell'articolo 47 del decreto-legge 9 febbraio 2012, n. 5</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_144" href="/akn/it/act/legge/stato/2012-04-04/35/!main">legge 4 aprile 2012, n. 35</ref>, dopo le parole: "per favorire l'accesso alla rete internet" sono inserite le seguenti: "nelle zone rurali, nonche'". 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_13__para_2">
+                        <num>2.</num>
+                        <list>
+                            <intro eId="art_13__para_2__intro_1">
+                                <p>Al <ref eId="content__ref_145" href="/akn/it/act/decretoLegge/stato/2012-06-22/83/!main">decreto-legge 22 giugno 2012, n. 83</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_146" href="/akn/it/act/legge/stato/2012-08-07/134/!main">legge 7 agosto 2012, n. 134</ref>, sono apportate le seguenti modificazioni: 
+ </p>
+                            </intro>
+                            <point eId="art_13__para_2.__point_a">
+                                <num>a)</num>
+                                <content>
+                                    <p>all'articolo 19, comma 1, sono soppresse le parole da "del Ministro dell'economia e delle finanze", sino alla fine del periodo; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_13__para_2.__point_b">
+                                <num>b)</num>
+                                <content>
+                                    <p>all'articolo 20, comma 2, sono soppresse le parole da ", altresi', fatte salve" sino a "istituzioni scolastiche,"; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_13__para_2.__point_c">
+                                <num>c)</num>
+                                <content>
+                                    <p>all'articolo 21, il comma 2 e' sostituito dal seguente: 
+ "2. Il Presidente del Consiglio dei Ministri, o il Ministro delegato, nomina il direttore generale dell'Agenzia, tramite procedura di selezione ad evidenza pubblica, tra persone di particolare e comprovata qualificazione professionale in materia di innovazione tecnologica e in possesso di una documentata esperienza di elevato livello nella gestione di processi di innovazione."; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_13__para_2.__point_d">
+                                <num>d)</num>
+                                <content>
+                                    <p>all'articolo 21, comma 4, il secondo, il terzo e il quarto periodo sono sostituiti dai seguenti: "Lo statuto prevede che il Comitato di indirizzo sia composto da un rappresentante della Presidenza del Consiglio dei ministri, da un rappresentante del Ministero dello sviluppo economico, da un rappresentante del Ministero dell'istruzione, dell'universita' e della ricerca, da un rappresentante del Ministro per la pubblica amministrazione e la semplificazione, da un rappresentante del Ministero dell'economia e delle finanze e da due rappresentanti designati dalla Conferenza unificata e dai membri del Tavolo permanente per l'innovazione e l'Agenda digitale italiana. Ai componenti del Comitato di indirizzo non spettano compensi, gettoni, emolumenti o indennita' comunque definiti ne' rimborsi di spese e dalla loro partecipazione allo stesso non devono derivare nuovi o maggiori oneri a carico della finanza pubblica. Con lo statuto sono altresi' disciplinate le modalita' di nomina, le attribuzioni e le regole di funzionamento del Comitato di indirizzo e le modalita' di nomina del Collegio dei revisori dei conti"; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_13__para_2.__point_d-bis">
+                                <num>d-bis)</num>
+                                <content>
+                                    <p>all'articolo 22, comma 3, dopo il secondo periodo e' inserito il seguente: "Sono fatti salvi le risorse finanziarie di cui all'<ref eId="content__ref_147" href="/akn/it/act/legge/stato/2004-12-30/311/!main#art_1-com222">articolo 1, comma 222, della legge 30 dicembre 2004, n. 311</ref>, e i relativi rapporti in essere, nonche' le risorse finanziarie a valere sul Progetto operativo di assistenza tecnica 'Societa' dell'informazione' che permangono nella disponibilita' della Presidenza del Consiglio dei ministri, che puo' avvalersi, per il loro utilizzo, della struttura di missione per l'attuazione dell'Agenda digitale italiana istituita presso la medesima Presidenza del Consiglio dei ministri, ai sensi del <ref eId="content__ref_148" href="/akn/it/act/decretoLegge/stato/2012-02-09/5/!main#art_47-com2">comma 2 dell'articolo 47 del decreto-legge 9 febbraio 2012, n. 5</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_149" href="/akn/it/act/legge/stato/2012-04-04/35/!main">legge 4 aprile 2012, n. 35</ref>, e successive modificazioni"; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_13__para_2.__point_e">
+                                <num>e)</num>
+                                <content>
+                                    <p>all'articolo 22, il secondo periodo del comma 4 e' soppresso; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_13__para_2.__point_f">
+                                <num>f)</num>
+                                <content>
+                                    <p>all'articolo 22, il comma 6 e' sostituito dal seguente: 
+ "6. Con decreto del Presidente del Consiglio dei Ministri, o del Ministro delegato, di concerto con il Ministro dell'economia e delle finanze, da emanarsi entro quarantacinque giorni dalla nomina del direttore generale dell'Agenzia, e' determinata la dotazione delle risorse umane dell'Agenzia, fissata entro il limite massimo di 130 unita', con corrispondente riduzione delle dotazioni organiche delle amministrazioni di provenienza, nonche' la dotazione delle risorse finanziarie e strumentali necessarie al funzionamento dell'Agenzia stessa, tenendo conto del rapporto tra personale dipendente e funzioni dell'Agenzia, in un'ottica di ottimizzazione delle risorse e di riduzione delle spese per il funzionamento e per le collaborazioni esterne. Con lo stesso decreto e' definita la tabella di equiparazione del personale trasferito con quello appartenente al comparto Ministeri. I dipendenti trasferiti mantengono l'inquadramento previdenziale di provenienza, nonche' il trattamento economico fondamentale e accessorio, limitatamente alle voci fisse e continuative. Nel caso in cui il trattamento risulti piu' elevato rispetto a quello del comparto Ministeri, il personale percepisce per la differenza un assegno ad personam riassorbibile con i successivi miglioramenti economici.". 
+</p>
+                                </content>
+                            </point>
+                        </list>
+                    </paragraph>
+                    <paragraph eId="art_13__para_2-bis">
+                        <num>2-bis.</num>
+                        <content>
+                            <p>I regolamenti previsti dagli articoli 2, comma 5, 3, comma 4, <ins eId="ins_30">((...))</ins> e <ref eId="content__ref_150" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main#art_14-com2bis">14, comma 2-bis, del decreto-legge 18 ottobre 2012, n. 179</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_151" href="/akn/it/act/legge/stato/2012-12-17/221/!main">legge 17 dicembre 2012, n. 221</ref>, qualora non ancora adottati e decorsi ulteriori trenta giorni dalla data di entrata in vigore della legge di conversione del presente decreto, sono adottati su proposta del Presidente del Consiglio dei ministri. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_13__para_2-ter">
+                        <num>2-ter.</num>
+                        <content>
+                            <p>I decreti del Presidente del Consiglio dei ministri previsti dalle disposizioni di cui agli <ref eId="content__ref_152" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main#art_2-com1">articoli 2, comma 1</ref>, <ref eId="content__ref_153" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main#art_2-com3">3</ref>, <ref eId="content__ref_154" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main#art_2-com1">comma 1</ref>, e <ref eId="content__ref_155" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main#art_7-com3">7, comma 3, del decreto-legge 18 ottobre 2012, n. 179</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_156" href="/akn/it/act/legge/stato/2012-12-17/221/!main">legge 17 dicembre 2012, n. 221</ref>, qualora non ancora adottati e decorsi ulteriori trenta giorni dalla data di entrata in vigore della legge di conversione del presente decreto, sono adottati anche ove non sia pervenuto il concerto dei Ministri interessati. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_13__para_2-quater">
+                        <num>2-quater.</num>
+                        <content>
+                            <p>
+                                <ins eId="ins_31">((COMMA ABROGATO DAL D.L. 27 GENNAIO 2022, N. 4))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                </article>
+                </chapter><chapter eId="chp_III">
+                <num>CAPO III</num>
+                <heading>MISURE PER IL RILANCIO DELLE INFRASTRUTTURE</heading>
+                <article eId="art_18">
+                    <num>Art. 18.</num>
+                    <heading>(Sblocca cantieri, manutenzione reti e territorio e fondo piccoli Comuni)</heading>
+                    <paragraph eId="art_18__para_1">
+                        <num>1.</num>
+                        <content>
+                            <p>Per consentire nell'anno 2013 la continuita' dei cantieri in corso ovvero il perfezionamento degli atti contrattuali finalizzati all'avvio dei lavori e' istituito nello stato di previsione del Ministero delle infrastrutture e dei trasporti un Fondo con una dotazione complessiva pari a 2.069 milioni di euro, di cui 335 milioni di euro per l'anno 2013, 405 milioni di euro per l'anno 2014, 652 milioni di euro per l'anno 2015, 535 milioni di euro per l'anno 2016 e 142 milioni di euro per l'anno 2017. Il Ministro delle infrastrutture e dei trasporti presenta semestralmente alle Camere una documentazione conoscitiva e una relazione analitica sull'utilizzazione del Fondo di cui al presente comma. (15) 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_2">
+                        <num>2.</num>
+                        <content>
+                            <p>Con uno o piu' decreti del Ministro delle infrastrutture e dei trasporti, di concerto con il Ministro dell'economia e delle finanze, da emanarsi entro trenta giorni dalla data di entrata in vigore della legge di conversione del presente decreto, si provvede all'individuazione degli specifici interventi da finanziare e all'assegnazione delle risorse occorrenti, nei limiti delle disponibilita' annuali del Fondo di cui al comma 1. Gli interventi finanziabili ai sensi del presente comma riguardano il completamento delle infrastrutture di rilevanza strategica nazionale in corso di realizzazione, il potenziamento dei nodi, dello standard di interoperabilita' dei corridoi europei e il miglioramento delle prestazioni della rete e dei servizi ferroviari, il collegamento ferroviario funzionale tra la Regione Piemonte e la Valle d'Aosta, il superamento di criticita' sulle infrastrutture viarie concernenti ponti e gallerie nonche' l'attuazione di ulteriori interventi mirati ad incrementare la sicurezza e a migliorare le condizioni dell'infrastruttura viaria con priorita' per le opere stradali volte alla messa in sicurezza del territorio dal rischio idrogeologico, l'asse di collegamento tra la strada statale 640 e l'autostrada A19 Agrigento - Caltanissetta, gli assi autostradali Pedemontana Veneta e Tangenziale Esterna Est di Milano. Per quest'ultimo intervento, l'atto aggiuntivo di aggiornamento della convenzione conseguente all'assegnazione del finanziamento e' approvato con decreto del Ministro delle infrastrutture e dei trasporti di concerto con il Ministro dell'economia e delle finanze da adottarsi entro trenta giorni dalla trasmissione dell'atto convenzionale ad opera dell'amministrazione concedente. Gli interventi rispondenti alle finalita' di potenziamento dei nodi, dello standard di interoperabilita' dei corridoi europei e del miglioramento delle prestazioni della rete e dei servizi ferroviari sono in ogni caso riferiti a infrastrutture comprese nel Programma delle infrastrutture strategiche di cui alla <ref eId="content__ref_173" href="/akn/it/act/legge/stato/2001-12-21/443/!main">legge 21 dicembre 2001, n. 443</ref>, per le quali si sono perfezionate le procedure di individuazione con il coinvolgimento degli enti territoriali. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_3">
+                        <num>3.</num>
+                        <content>
+                            <p>Con delibere CIPE, da adottarsi entro quarantacinque giorni dalla data di entrata in vigore della legge di conversione del presente decreto possono essere finanziati, a valere sul fondo di cui al comma 1, nei limiti delle risorse annualmente disponibili, l'asse viario Quadrilatero Umbria-Marche, la tratta Colosseo - Piazza Venezia della linea C della metropolitana di Roma, la linea M4 della metropolitana di Milano, il collegamento Milano-Venezia secondo lotto Rho-Monza, nonche', qualora non risultino attivabili altre fonti di finanziamento, la linea 1 della metropolitana di Napoli, l'asse autostradale Ragusa-Catania e la tratta Cancello - Frasso Telesino della linea AV/AC Napoli-Bari. (6) 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_4">
+                        <num>4.</num>
+                        <content>
+                            <p>Le risorse gia' assegnate con la <ref eId="content__ref_174" href="/akn/it/act/delibera/comitato.interministeriale.programmazione.economica/2010/88/!main">delibera CIPE n. 88/2010</ref> al "Corridoio tirrenico meridionale A12 - Appia e bretella autostradale Cisterna Valmontone" sono indistintamente utilizzabili per i lotti in cui e' articolata l'opera. L'opera, interamente messa a gara, puo' essere realizzata e finanziata per lotti funzionali, senza alcun obbligo del concedente nei confronti del concessionario al finanziamento delle tratte non coperte ove nei tre anni successivi all'aggiudicazione non vengano reperite le risorse necessarie. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_5">
+                        <num>5.</num>
+                        <content>
+                            <p>Per assicurare la continuita' funzionale e per lo sviluppo degli investimenti previsti nella Convenzione vigente relativa alla realizzazione e gestione delle tratte autostradali A24 e A25 "Strade dei Parchi", a valere sul Fondo di cui al comma 1, ed in deroga alla procedura di cui al comma 2, e' destinato alla societa' concessionaria, secondo le modalita' previste dal Verbale d'Intesa sottoscritto da ANAS S.p.A. e Strada dei Parchi S.p.A. il 16 dicembre 2010, l'importo complessivo di 90,7 milioni di euro , in ragione di 82,2 milioni di euro per l'anno 2013 e 8,5 milioni di euro per l'anno 2014, di cui 34,2 milioni di euro quale contributo dovuto dallo Stato e 56,5 milioni di euro in via di anticipazione a fronte del contributo dovuto dalla Regione Lazio, dalla Provincia e dal Comune di Roma ai sensi della Convenzione. Le risorse anticipate vengono restituite dalla Regione e dagli enti locali interessati entro il 31 dicembre 2015, con versamento all'entrata del bilancio dello Stato per la successiva riassegnazione al Fondo di cui all'<ref eId="content__ref_175" href="/akn/it/act/decretoLegge/stato/2011-07-06/98/!main#art_32-com1">articolo 32, comma 1, del decreto legge 6 luglio 2011 n. 98</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_176" href="/akn/it/act/legge/stato/2011-07-15/111/!main">legge 15 luglio 2011, n. 111</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_6">
+                        <num>6.</num>
+                        <content>
+                            <p>Entro il 30 ottobre 2013 viene sottoposto al CIPE il progetto definitivo della tratta Colosseo - Piazza Venezia della linea C della metropolitana di Roma, da finanziarsi a valere sul Fondo di cui al comma 1 a condizione che la tratta completata della stessa linea C da Pantano a Centocelle sia messa in pre-esercizio entro il 15 dicembre. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_7">
+                        <num>7.</num>
+                        <content>
+                            <p>Nelle more dell'approvazione del Contratto di Programma - parte investimenti 2012-2016 sottoscritto con RFI e' autorizzata la contrattualizzazione degli interventi per la sicurezza ferroviaria immediatamente cantierabili per l'importo gia' disponibile di 300 milioni di euro di cui al decreto del Presidente del Consiglio dei Ministri 1° marzo 2012, pubblicato nella Gazzetta Ufficiale 23 maggio 2012, n. 119. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_8">
+                        <num>8.</num>
+                        <content>
+                            <p>Per innalzare il livello di sicurezza degli edifici scolastici, l'Istituto nazionale per l'assicurazione contro gli infortuni sul lavoro (INAIL), nell'ambito degli investimenti immobiliari previsti dal piano di impiego dei fondi disponibili di cui all'<ref eId="content__ref_177" href="/akn/it/act/legge/stato/1969-04-30/153/!main#art_65">articolo 65 della legge 30 aprile 1969, n. 153</ref>, e successive modificazioni, destina fino a 100 milioni di euro per ciascuno degli anni dal 2014 al 2016 a un piano di interventi di messa in sicurezza degli edifici scolastici e di costruzione di nuovi edifici scolastici, anche con strumenti previsti dall'<ref eId="content__ref_178" href="/akn/it/act/decretoLegge/stato/2012-02-09/5/!main#art_53-com5">articolo 53, comma 5, del decreto-legge 9 febbraio 2012, n. 5</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_179" href="/akn/it/act/legge/stato/2012-04-04/35/!main">legge 4 aprile 2012, n. 35</ref>, secondo un programma concordato tra la Presidenza del Consiglio dei ministri e i Ministeri dell'istruzione, dell'universita' e della ricerca e delle infrastrutture e dei trasporti, sentita la Conferenza unificata di cui all'<ref eId="content__ref_180" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_8">articolo 8 del decreto legislativo 28 agosto 1997, n. 281</ref>, e successive modificazioni. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_8-bis">
+                        <num>8-bis.</num>
+                        <content>
+                            <p>Al fine di predispone il piano di messa in sicurezza degli edifici scolastici, di cui al comma 8, e' autorizzata la spesa di 3,5 milioni di euro per ciascuno degli anni 2014, 2015 e 2016, in relazione all'<ref eId="content__ref_181" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_2-com329">articolo 2, comma 329, della legge 24 dicembre 2007, n. 244</ref>, per l'individuazione di un modello unico di rilevamento e potenziamento della rete di monitoraggio e di prevenzione del rischio sismico.Con decreto del Presidente del Consiglio dei ministri, su proposta del Capo del Dipartimento della protezione civile, sentito il Ministro dell'istruzione, dell'universita' e della ricerca, sono definite le modalita' di individuazione delle attivita' di cui al periodo precedente . Al relativo onere, pari a 3,5 milioni di euro per ciascuno degli anni 2014, 2015 e 2016, si provvede mediante corrispondente riduzione delle proiezioni, per gli anni 2014 e 2015, dello stanziamento del fondo speciale di conto capitale iscritto, ai fini del bilancio triennale 2013-2015, nell'ambito del programma "Fondi di riserva e speciali" della missione "Fondi da ripartire" dello stato di previsione del Ministero dell'economia e delle finanze per l'anno 2013, allo scopo parzialmente utilizzando l'accantonamento relativo al Ministero dell'ambiente e della tutela del territorio e del mare. Il Ministro dell'economia e delle finanze e' autorizzato ad apportare, con propri decreti, le occorrenti variazioni di bilancio. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_8-ter">
+                        <num>8-ter.</num>
+                        <content>
+                            <p>Al fine di attuare misure urgenti in materia di riqualificazione e di messa in sicurezza delle istituzioni scolastiche statali, con particolare riferimento a quelle in cui e' stata censita la presenza di amianto, nonche' di garantire il regolare svolgimento del servizio scolastico, ferma restando la procedura prevista dall'<ref eId="content__ref_182" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main#art_11-com4bis">articolo 11, commi da 4-bis</ref> <ref eId="content__ref_183" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main#art_11-com4octies">a 4-octies, del decreto-legge 18 ottobre 2012, n. 179</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_184" href="/akn/it/act/legge/stato/2012-12-17/221/!main">legge 17 dicembre 2012, n. 221</ref>, per le altre risorse destinate al Fondo unico di cui al comma 4-sexies del medesimo articolo 11 e nelle more della completa attuazione della stessa procedura, per l'anno 2014 e' autorizzata la spesa di 150 milioni di euro. Per le suddette finalita', nonche' per quelle di cui al comma 8, per gli interventi finanziati con le risorse di cui ai commi 8 e 8-sexies, nella misura definita dal decreto di cui al presente periodo, fino al 31 dicembre 2015, i sindaci e i presidenti delle province interessati operano in qualita' di commissari governativi, con poteri derogatori rispetto alla normativa vigente, che saranno definiti con decreto del Presidente del Consiglio dei ministri, su proposta del Ministro dell'istruzione, dell'universita' e della ricerca e del Ministro delle infrastrutture e dei trasporti, di concerto con il Ministro dell'economia e delle finanze. Ai relativi oneri si provvede ai sensi del comma 8-sexies. (20) 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_8-quater">
+                        <num>8-quater.</num>
+                        <content>
+                            <p>Le risorse previste dal comma 8-ter sono ripartite a livello regionale per essere assegnate agli enti locali proprietari degli immobili adibiti all'uso scolastico sulla base del numero degli edifici scolastici e degli alunni presenti in ciascuna regione e della situazione del patrimonio edilizio scolastico ai sensi della tabella 1 annessa al presente decreto. Le quote imputate alle province autonome di Trento e di Bolzano sono rese indisponibili in attuazione dell'<ref eId="content__ref_185" href="/akn/it/act/legge/stato/2009-12-23/191/!main#art_2-com109">articolo 2, comma 109, della legge 23 dicembre 2009, n. 191</ref>. L'assegnazione agli enti locali e' effettuata con decreto del Ministro dell'istruzione, dell'universita' e della ricerca entro il 30 ottobre 2013 sulla base delle graduatorie presentate dalle regioni entro il 15 ottobre 2013. A tale fine, gli enti locali presentano alle regioni entro il 15 settembre 2013 progetti esecutivi immediatamente cantierabili di messa in sicurezza, ristrutturazione e manutenzione straordinaria degli edifici scolastici. La mancata trasmissione delle graduatorie da parte delle regioni entro il 15 ottobre 2013 comporta la decadenza dall'assegnazione dei finanziamenti assegnabili. Le risorse resesi disponibili sono ripartite in misura proporzionale tra le altre regioni.
+L'assegnazione del finanziamento prevista dal medesimo decreto autorizza gli enti locali ad avviare le procedure di gara con pubblicazione delle medesime ovvero le procedure di affidamento dei lavori. Il Ministero dell'istruzione, dell'universita' e della ricerca comunica al Ministero dell'economia e delle finanze l'elenco dei finanziamenti assegnati agli enti locali e semestralmente lo stato di attuazione degli interventi, che sono pubblicati nel sito internet dei due Ministeri. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_8-quinquies">
+                        <num>8-quinquies.</num>
+                        <content>
+                            <p>Il mancato affidamento dei lavori di cui al comma 8-quater entro il 31 dicembre 2014 comporta la revoca dei finanziamenti. Per le Regioni nelle quali gli effetti della graduatoria di cui al comma 8-quater sono stati sospesi da provvedimenti dell'autorita' giudiziaria, il termine del 31 dicembre 2014 e' prorogato al 28 febbraio 2015. Le eventuali economie di spesa che si rendono disponibili all'esito delle procedure di cui al citato comma 8-quater ovvero le risorse derivanti dalle revoche dei finanziamenti sono riassegnate dal Ministero dell'istruzione, dell'universita' e della ricerca alle richieste che seguono nell'ordine della graduatoria. Lo stesso Ministero provvede al trasferimento delle risorse agli enti locali per permettere i pagamenti entro il <ins eId="ins_45">((31 dicembre 2021))</ins>, secondo gli stati di avanzamento dei lavori debitamente certificati. <ins eId="ins_46">((Restano fermi i termini di conservazione dei residui previsti a legislazione vigente.))</ins> (26) (32) (38) 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_8-sexies">
+                        <num>8-sexies.</num>
+                        <content>
+                            <p>La somma di 150 milioni di euro giacente sul conto corrente bancario acceso presso la banca Intesa Sanpaolo Spa, relativo alla gestione stralcio del Fondo speciale per la ricerca applicata (FSRA) di cui all'<ref eId="content__ref_186" href="/akn/it/act/legge/stato/1968-10-25/1089/!main#art_4">articolo 4 della legge 25 ottobre 1968, n. 1089</ref>, e' versata all'entrata del bilancio dello Stato entro il 31 gennaio 2014 per essere riassegnata al Fondo unico per l'edilizia scolastica di cui all'<ref eId="content__ref_187" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main#art_11-com4sexies">articolo 11, comma 4-sexies, del decreto-legge 18 ottobre 2012, n. 179</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_188" href="/akn/it/act/legge/stato/2012-12-17/221/!main">legge 17 dicembre 2012, n. 221</ref>. Il Ministro dell'economia e delle finanze e' autorizzato ad apportare, con propri decreti, le occorrenti variazioni di bilancio. Le ulteriori somme disponibili all'esito della chiusura della gestione stralcio del FSRA sono versate all'entrata del bilancio dello Stato per essere successivamente riassegnate al Fondo per il finanziamento ordinario delle universita' statali. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_8-septies">
+                        <num>8-septies.</num>
+                        <content>
+                            <p>All'<ref eId="content__ref_189" href="/akn/it/act/legge/stato/2012-12-24/228/!main#art_1-com141">articolo 1, comma 141, della legge 24 dicembre 2012, n. 228</ref>, dopo le parole: "non possono effettuare spese di ammontare superiore al 20 per cento della spesa sostenuta in media negli anni 2010 e 2011 per l'acquisto di mobili e arredi," sono inserite le seguenti: "se non destinati all'uso scolastico e dei servizi all'infanzia,". 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_9">
+                        <num>9.</num>
+                        <content>
+                            <p>A valere sul Fondo di cui al comma 1, in deroga alla procedura indicata al comma 2, l'importo di 100 milioni di euro per l'anno 2014, da iscriversi nello stato di previsione del Ministero delle Infrastrutture e dei Trasporti, e' destinato alla realizzazione del primo Programma "6000 Campanili" concernente interventi infrastrutturali di adeguamento, ristrutturazione e nuova costruzione di edifici pubblici, ivi compresi gli interventi relativi all'adozione di misure antisismiche, ovvero di realizzazione e manutenzione di reti viarie e infrastrutture accessorie e funzionali alle stesse o reti telematiche di NGN e WI-FI, nonche' di salvaguardia e messa in sicurezza del territorio. Possono accedere al finanziamento solo gli interventi muniti di tutti i pareri, autorizzazioni, permessi e nulla osta previsti dal <ref eId="content__ref_190" href="/akn/it/act/decretoLegislativo/stato/2006-04-12/163/!main">decreto legislativo 12 aprile 2006, n. 163</ref> e dal <ref eId="content__ref_191" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/2010-10-05/207/!main">decreto del Presidente della Repubblica 5 ottobre 2010, n. 207</ref>. Entro 30 giorni dalla data di entrata in vigore della legge di conversione del presente decreto, con apposita convenzione tra il Ministero delle infrastrutture e dei trasporti - Dipartimento per le infrastrutture, gli affari generali e il personale - e l'Associazione nazionale dei comuni italiani (ANCI), da approvare con decreto del Ministro delle infrastrutture e dei trasporti e pubblicare sulla Gazzetta Ufficiale, sono disciplinati i criteri per l'accesso all'utilizzo delle risorse degli interventi che fanno parte del Programma. I Comuni con popolazione inferiore a 5.000 abitanti, le unioni composte da comuni con popolazione inferiore a 5.000 abitanti e i comuni risultanti da fusione tra comuni, ciascuno dei quali con popolazione inferiore a 5.000 abitanti, per il tramite dell'ANCI, presentano entro 60 giorni dalla pubblicazione sulla gazzetta Ufficiale della Repubblica italiana della sopra citata convenzione, le richieste di contributo finanziario al Ministero delle infrastrutture e dei trasporti. Il contributo richiesto per il singolo progetto non puo' essere inferiore a 500.000 euro e maggiore di 1.000.000 di euro e il costo totale del singolo intervento puo' superare il contributo richiesto soltanto nel caso in cui le risorse finanziarie aggiuntive necessarie siano gia' immediatamente disponibili e spendibili da parte del Comune proponente. Ogni Comune puo' presentare un solo progetto. Il Programma degli interventi che accedono al finanziamento e' approvato con decreto del Ministro delle infrastrutture e dei trasporti. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_10">
+                        <num>10.</num>
+                        <content>
+                            <p>Fermo restando quanto previsto dal comma 2, con decreto del Ministro delle infrastrutture e dei trasporti e' approvato il programma degli interventi di manutenzione straordinaria di ponti, viadotti e gallerie nonche' degli ulteriori interventi mirati ad incrementare la sicurezza e a migliorare le condizioni dell'infrastruttura viaria con priorita' per le opere stradali volte alla messa in sicurezza del territorio dal rischio idrogeologico della rete stradale di interesse nazionale in gestione ad ANAS SpA con l'individuazione delle relative risorse e apposita convenzione che disciplina i rapporti tra Ministero delle infrastrutture e dei trasporti e ANAS SpA per l'attuazione del programma nei tempi previsti e le relative modalita' di monitoraggio. La societa' ANAS SpA presenta semestralmente alle Camere una relazione sull'attuazione del programma di cui al presente comma. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_11">
+                        <num>11.</num>
+                        <content>
+                            <p>Il mancato conseguimento, alla data del 31 dicembre 2013, delle finalita' indicate al comma 1, determina la revoca del finanziamento assegnato ai sensi del presente articolo. Con i provvedimenti di assegnazione delle risorse di cui ai commi 2 e 3 sono stabilite, in ordine a ciascun intervento, le modalita' di utilizzo delle risorse assegnate, di monitoraggio dell'avanzamento dei lavori e di applicazione di misure di revoca. Le risorse revocate confluiscono nel Fondo di cui all'<ref eId="content__ref_192" href="/akn/it/act/decretoLegge/stato/2011-07-06/98/!main#art_32-com1">articolo 32, comma 1, del decreto-legge 6 luglio 2011, n. 98</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_193" href="/akn/it/act/legge/stato/2011-07-15/111/!main">legge 15 luglio 2011, n. 111</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_12">
+                        <num>12.</num>
+                        <content>
+                            <p>Le risorse assegnate a valere sul Fondo di cui al comma 1 non possono essere utilizzate per la risoluzione di contenziosi. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_13">
+                        <num>13.</num>
+                        <content>
+                            <p>Agli oneri derivanti dal comma 1 si provvede: quanto a euro 235 milioni per l'anno 2013, mediante corrispondente riduzione dell'autorizzazione di spesa di cui all'<ref eId="content__ref_194" href="/akn/it/act/legge/stato/2012-12-24/228/!main#art_1-com213">articolo 1, comma 213, della legge 24 dicembre 2012, n. 228</ref>; quanto a euro 50 milioni per l'anno 2013, a euro 120 milioni per ciascuno degli anni 2014 e 2015 e a euro 142 milioni per l'anno 2016, mediante corrispondente riduzione dell'autorizzazione di spesa di cui all'<ref eId="content__ref_195" href="/akn/it/act/legge/stato/2009-02-06/7/!main#art_5-com1">articolo 5, comma 1, della legge 6 febbraio 2009, n. 7</ref>; quanto a euro 96 milioni per l'anno 2014, a euro 258 milioni per l'anno 2015, a euro 143 milioni per l'anno 2016 e a euro 142 milioni per l'anno 2017 mediante corrispondente riduzione dell'autorizzazione di spesa di cui all'<ref eId="content__ref_196" href="/akn/it/act/legge/stato/2012-12-24/228/!main#art_1-com208">articolo 1, comma 208, della legge 24 dicembre 2012, n. 228</ref>; quanto a euro 50 milioni per l'anno 2013, a euro 189 milioni per l'anno 2014, a euro 274 milioni per l'anno 2015 e a euro 250 milioni per l'anno 2016 mediante corrispondente utilizzo delle risorse assegnate dal CIPE in favore del secondo lotto del Terzo Valico dei Giovi a valere sul Fondo di cui all'<ref eId="content__ref_197" href="/akn/it/act/decretoLegge/stato/2011-07-06/98/!main#art_32-com1">articolo 32, comma 1, del decreto legge 6 luglio 2011, n. 98</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_198" href="/akn/it/act/legge/stato/2011-07-15/111/!main">legge 15 luglio 2011, n. 111</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_14">
+                        <num>14.</num>
+                        <content>
+                            <p>Il Ministro dell'economia e delle finanze e' autorizzato ad apportare, con propri decreti, negli stati di previsione dei Ministeri interessati, le variazioni di bilancio conseguenti alla ripartizione del Fondo di cui al comma 1. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_18__para_14-bis">
+                        <num>14-bis.</num>
+                        <content>
+                            <p>Il Ministro delle infrastrutture e dei trasporti riferisce semestralmente alle Camere sullo stato di attuazione dei decreti attuativi di propria competenza di cui al presente articolo. 
+ 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph>
+                        <content>
+                            <p>-------------</p>
+                            <p>AGGIORNAMENTO (6)</p>
+                            <p>
+ Il <ref eId="199" href="/akn/it/act/decretoLegge/stato/2013-12-23/145/!main">D.L. 23 dicembre 2013, n. 145</ref>, convertito con modificazioni dalla <ref eId="200" href="/akn/it/act/legge/stato/2014-02-21/9/!main">L. 21 febbraio 2014, n. 9</ref>, ha disposto (con l'art. 13, comma 2) che "Il contributo dello Stato assegnato, ai sensi dell'articolo 18, comma 3, del citato <ref eId="201" href="/akn/it/act/decretoLegge/stato/2013/69/!main">decreto-legge n. 69 del 2013</ref>, alla linea M4 della metropolitana di Milano, nel complessivo importo di 172,2 milioni di euro, e' revocato, in caso di mancata stipula del contratto di finanziamento entro il 31 dicembre 2014". </p>
+                            <p>-------------</p>
+                            <p>AGGIORNAMENTO (15)</p>
+                            <p>
+ Il <ref eId="202" href="/akn/it/act/decretoLegge/stato/2014-09-12/133/!main">D.L. 12 settembre 2014, n. 133</ref> convertito con modificazioni dalla <ref eId="203" href="/akn/it/act/legge/stato/2014-11-11/164/!main">L. 11 novembre 2014, n. 164</ref> ha disposto (con l'art. 3, comma 1) che "Per consentire nell'anno 2014 la continuita' dei cantieri in corso ovvero il perfezionamento degli atti contrattuali finalizzati all'avvio dei lavori, il Fondo istituito nello stato di previsione del Ministero delle infrastrutture e dei trasporti ai sensi dell'<ref eId="204" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_18-com1">articolo 18, comma 1, del decreto-legge 21 giugno 2013, n. 69</ref>, convertito con modificazioni dalla <ref eId="205" href="/akn/it/act/legge/stato/2013-08-09/98/!main">legge 9 agosto 2013, n. 98</ref>, e' incrementato di complessivi 3.851 milioni di euro, di cui 26 milioni per l'anno 2014, 231 milioni per l'anno 2015, 159 milioni per l'anno 2016, 1.073 milioni per l'anno 2017, 2.066 milioni per l'anno 2018 e 148 milioni per ciascuno degli anni 2019 e 2020". </p>
+                            <p>-------------</p>
+                            <p>AGGIORNAMENTO (20)</p>
+                            <p>
+ La <ref eId="206" href="/akn/it/act/legge/stato/2015-07-13/107/!main">L. 13 luglio 2015, n. 107</ref> ha disposto (con l'art. 1, comma 160) che "A tali fini i poteri derogatori per interventi di edilizia scolastica di cui all'<ref eId="207" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_18-com8ter">articolo 18, comma 8-ter, del decreto-legge 21 giugno 2013, n. 69</ref>, convertito, con modificazioni, dalla <ref eId="208" href="/akn/it/act/legge/stato/2013-08-09/98/!main">legge 9 agosto 2013, n. 98</ref>, e successive modificazioni, sono estesi per tutta la durata della programmazione nazionale triennale 2015-2017". </p>
+                            <p>-------------</p>
+                            <p>AGGIORNAMENTO (26)</p>
+                            <p>
+ Il <ref eId="209" href="/akn/it/act/decretoLegge/stato/2015-12-30/210/!main">D.L. 30 dicembre 2015, n. 210</ref>, ha disposto (con l'art. 7, comma 8) che "Restano fermi i termini di conservazione dei residui previsti a legislazione vigente". </p>
+                            <p>---------------</p>
+                            <p>AGGIORNAMENTO (32)</p>
+                            <p>
+ Il <ref eId="210" href="/akn/it/act/decretoLegge/stato/2016-12-30/244/!main">D.L. 30 dicembre 2016, n. 244</ref>, convertito con modificazioni dalla <ref eId="211" href="/akn/it/act/legge/stato/2017-02-27/19/!main">L. 27 febbraio 2017, n. 19</ref>, ha disposto (con l'art. 4, comma 1) che "Restano fermi i termini di conservazione dei residui previsti a legislazione vigente". </p>
+                            <p>------------</p>
+                            <p>AGGIORNAMENTO (38)</p>
+                            <p>
+ La <ref eId="212" href="/akn/it/act/legge/stato/2017-12-27/205/!main">L. 27 dicembre 2017, n. 205</ref> ha disposto (con l'art. 1, comma 1143, lettera a)) che "Restano fermi i termini di conservazione dei residui previsti a legislazione vigente". </p>
+                        </content>
+                    </paragraph>
+                </article>
+                </chapter><chapter eId="chp_IV">
+                <num>TITOLO II</num>
+                <heading>SEMPLIFICAZIONI  CAPO I  MISURE PER LA SEMPLIFICAZIONE AMMINISTRATIVA</heading>
+                <article eId="art_28">
+                    <num>Art. 28.</num>
+                    <heading>(Indennizzo da ritardo nella conclusione del procedimento)</heading>
+                    <paragraph eId="art_28__para_1">
+                        <num>1.</num>
+                        <content>
+                            <p>La pubblica amministrazione procedente o <ins eId="ins_78">((, in caso di procedimenti in cui intervengono piu' amministrazioni,))</ins> quella responsabile del ritardo e i soggetti di cui all'<ref eId="content__ref_292" href="/akn/it/act/legge/stato/1990-08-07/241/!main#art_1-com1ter">art. 1, comma 1-ter, della legge 7 agosto 1990, n. 241</ref>, in caso di inosservanza del termine di conclusione del procedimento amministrativo iniziato ad istanza di parte, per il quale sussiste l'obbligo di pronunziarsi, con esclusione delle ipotesi di silenzio qualificato e dei concorsi pubblici, corrispondono all'interessato, a titolo di indennizzo per il mero ritardo, una somma pari a 30 euro per ogni giorno di ritardo con decorrenza dalla data di scadenza del termine del procedimento, comunque complessivamente non superiore a 2.000 euro. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_2">
+                        <num>2.</num>
+                        <content>
+                            <p>Al fine di ottenere l'indennizzo, l'istante e' tenuto ad azionare il potere sostitutivo previsto dall'<ref eId="content__ref_293" href="/akn/it/act/legge/stato/1990/241/!main#art_2-com9bis">art. 2, comma 9-bis, della legge n. 241 del 1990</ref> nel termine <ins eId="ins_79">((perentorio))</ins> di <ins eId="ins_80">((venti giorni))</ins> dalla scadenza del termine di conclusione del procedimento. <ins eId="ins_81">((Nel caso di procedimenti in cui intervengono piu' amministrazioni, l'interessato presenta istanza all'amministrazione procedente, che la trasmette tempestivamente al titolare del potere sostitutivo dell'amministrazione responsabile del ritardo))</ins>. I soggetti di cui all'articolo 1, comma 1-ter, della medesima legge individuano a tal fine il responsabile del potere sostitutivo. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_3">
+                        <num>3.</num>
+                        <content>
+                            <p>Nel caso in cui anche il titolare del potere sostitutivo non emani il provvedimento nel termine <ins eId="ins_82">((di cui all'articolo 2, comma 9-ter, della legge 7 agosto 1990, n. 241,))</ins> o non liquidi l'indennizzo maturato <ins eId="ins_83">((fino alla data della medesima liquidazione))</ins>, l'istante puo' proporre ricorso ai sensi dell'<ref eId="content__ref_294" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main#art_117">articolo 117 del codice del processo amministrativo</ref> di cui all'Allegato 1 al <ref eId="content__ref_295" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main">decreto legislativo 2 luglio 2010, n. 104</ref>, e successive modificazioni, oppure, ricorrendone i presupposti, dell'articolo 118 <ins eId="ins_84">((dello))</ins> stesso codice. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_4">
+                        <num>4.</num>
+                        <content>
+                            <p>Nel giudizio di cui all'articolo 117 <ins eId="ins_85">((del codice di cui all'Allegato 1 al decreto legislativo 2 luglio 2010, n. 104, e successive modificazioni,))</ins>, puo' proporsi, congiuntamente al ricorso avverso il silenzio, domanda per ottenere l'indennizzo. In tal caso, anche tale domanda e' trattata con rito camerale e decisa con sentenza in forma semplificata. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_5">
+                        <num>5.</num>
+                        <content>
+                            <p>Nei ricorsi di cui al comma 3, <ins eId="ins_86">((nonche' nei giudizi di opposizione e in quelli di appello conseguenti,))</ins> il contributo unificato e' ridotto alla meta' e confluisce nel capitolo di cui all'articolo 37, comma 10, <ins eId="ins_87">((secondo periodo, del decreto-legge 6 luglio 2011, n. 98, convertito, con modificazioni, dalla legge 15 luglio 2011, n. 111, e successive modificazioni))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_6">
+                        <num>6.</num>
+                        <content>
+                            <p>Se il ricorso e' dichiarato inammissibile o e' respinto in relazione all'inammissibilita' o alla manifesta infondatezza dell'istanza che ha dato avvio al procedimento, il giudice, con pronuncia immediatamente esecutiva, condanna il ricorrente a pagare in favore del resistente una somma da due volte a quattro volte il contributo unificato. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_7">
+                        <num>7.</num>
+                        <content>
+                            <p>La pronuncia di condanna a carico dell'amministrazione e' comunicata, a cura della Segreteria del giudice che l'ha pronunciata, alla Corte dei conti al fine del controllo di gestione sulla pubblica amministrazione, al Procuratore regionale della Corte dei Conti per le valutazioni di competenza, nonche' al titolare dell'azione disciplinare verso i dipendenti pubblici interessati dal procedimento amministrativo. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_8">
+                        <num>8.</num>
+                        <content>
+                            <p>Nella comunicazione di avvio del procedimento e nelle informazioni sul procedimento pubblicate ai sensi dell'<ref eId="content__ref_296" href="/akn/it/act/decretoLegislativo/stato/2013-03-14/33/!main#art_35">articolo 35 del decreto legislativo 14 marzo 2013, n. 33</ref>, e' fatta menzione del diritto all'indennizzo, nonche' delle modalita' e dei termini per conseguirlo <ins eId="ins_88">((, e sono altresi' indicati))</ins> il soggetto cui e' attribuito il potere sostitutivo e i termini a questo assegnati per la conclusione del procedimento. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_9">
+                        <num>9.</num>
+                        <content>
+                            <p>All'articolo 2-bis della <ins eId="ins_89">((legge 7 agosto 1990, n. 241, e successive modificazioni, dopo il comma 1 e' inserito il seguente: "1-bis.))</ins> Fatto salvo quanto previsto dal comma 1 e ad esclusione delle ipotesi di silenzio qualificato e dei concorsi pubblici, in caso di inosservanza del termine di conclusione del procedimento ad istanza di parte, per il quale sussiste l'obbligo di pronunziarsi, l'istante ha diritto di ottenere un indennizzo per il mero ritardo alle condizioni e con le modalita' stabilite dalla legge o, sulla base della legge, da un regolamento emanato ai sensi dell'<ref eId="content__ref_297" href="/akn/it/act/legge/stato/1988-08-23/400/!main#art_17-com2">articolo 17, comma 2, della legge 23 agosto 1988, n. 400</ref>. In tal caso le somme corrisposte o da corrispondere a titolo di indennizzo sono detratte dal risarcimento". 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_10">
+                        <num>10.</num>
+                        <content>
+                            <p>Le disposizioni del presente articolo si applicano, in via sperimentale e dalla data di entrata in vigore della legge di conversione del presente decreto, ai procedimenti amministrativi relativi all'avvio e all'esercizio dell'attivita' di impresa iniziati successivamente <ins eId="ins_90">((alla medesima))</ins> data di entrata in vigore. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_11">
+                        <num>11.</num>
+                        <content>
+                            <p>Gli oneri derivanti dall'applicazione del presente articolo restano a carico degli stanziamenti ordinari di bilancio di ciascuna amministrazione interessata. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_28__para_12">
+                        <num>12.</num>
+                        <content>
+                            <p>Decorsi diciotto mesi dall'entrata in vigore della legge di conversione del presente decreto e sulla base del monitoraggio relativo alla sua applicazione, con regolamento emanato ai sensi dell'<ref eId="content__ref_298" href="/akn/it/act/legge/stato/1988-08-23/400/!main#art_17-com2">articolo 17, comma 2, della legge 23 agosto 1988, n. 400</ref>, su proposta del Ministro per la pubblica amministrazione e la semplificazione, di concerto con il Ministro dell'economia e delle finanze, sentita la <ins eId="ins_91">((Conferenza unificata, di cui all'articolo 8 del decreto legislativo 28 agosto 1997, n. 281, e successive modificazioni, sono stabiliti))</ins> la conferma, la rimodulazione, anche con riguardo ai procedimenti amministrativi esclusi, o la cessazione delle disposizioni del presente articolo, nonche' eventualmente il termine a decorrere dal quale le disposizioni ivi contenute sono applicate, anche gradualmente, ai procedimenti amministrativi diversi da quelli individuati al comma 10 <ins eId="ins_92">((del presente articolo))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                </article>
+                </chapter><chapter eId="chp_V">
+                <num>CAPO II</num>
+                <heading>SEMPLIFICAZIONE IN MATERIA FISCALE</heading>
+                <article eId="art_50">
+                    <num>Art. 50.</num>
+                    <heading/>
+                    <paragraph>
+                        <content>
+                            <p>
+ 
+(Modifiche alla disciplina della responsabilita' fiscale negli appalti) 
+ 
+ </p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_50__para_1">
+                        <num>1.</num>
+                        <content>
+                            <p>Al <ref eId="content__ref_528" href="/akn/it/act/decretoLegge/stato/2006-07-04/223/!main#art_35-com28">comma 28, dell'articolo 35, del decreto legge 4 luglio 2006, n. 223</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_529" href="/akn/it/act/legge/stato/2006-08-04/248/!main">legge 4 agosto 2006, n. 248</ref>, le parole: "e del versamento dell'imposta sul valore aggiunto dovuta" sono sostituite dalla seguente "dovute". 
+ 
+</p>
+                        </content>
+                    </paragraph>
+                </article>
+                </chapter><chapter eId="chp_VI">
+                <num>CAPO III</num>
+                <heading>Misure in materia di istruzione, universita' e ricerca</heading>
+                <article eId="art_57">
+                    <num>Art. 57.</num>
+                    <heading>(Interventi straordinari a favore della ricerca per lo sviluppo del Paese)</heading>
+                    <paragraph eId="art_57__para_1">
+                        <num>1.</num>
+                        <list>
+                            <intro eId="art_57__para_1__intro_1">
+                                <p>Il Ministero dell'istruzione, dell'universita' e della ricerca favorisce interventi diretti al sostegno e allo sviluppo delle attivita' di ricerca fondamentale e di ricerca industriale, mediante la concessione di contributi alla spesa nel limite del cinquanta per cento della quota relativa alla contribuzione a fondo perduto disponibili nel <ins eId="ins_199">((Fondo per le agevolazioni alla ricerca (FAR) ))</ins>, con particolare riferimento: 
+ </p>
+                            </intro>
+                            <point eId="art_57__para_1.__point_a">
+                                <num>a)</num>
+                                <content>
+                                    <p>al rafforzamento della ricerca fondamentale condotta nelle universita' e negli enti pubblici di ricerca; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_b">
+                                <num>b)</num>
+                                <content>
+                                    <p>alla creazione e allo sviluppo di start-up innovative e spin-offuniversitari; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_c">
+                                <num>c)</num>
+                                <content>
+                                    <p>alla valorizzazione dei progetti di social innovation per giovani al di sotto dei 30 anni; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_d">
+                                <num>d)</num>
+                                <content>
+                                    <p>al sostegno allo sviluppo di capitale di rischio e crowdfunding; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_e">
+                                <num>e)</num>
+                                <content>
+                                    <p>al potenziamento del rapporto tra mondo della ricerca pubblica e imprese, mediante forme di sostegno che favoriscano la partecipazione del mondo industriale al finanziamento dei corsi di dottorato <ins eId="ins_200">((e di assegni di ricerca))</ins>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_f">
+                                <num>f)</num>
+                                <content>
+                                    <p>al potenziamento infrastrutturale delle universita' e degli enti pubblici di ricerca, anche in relazione alla partecipazione alle grandi reti infrastrutturali europee <ins eId="ins_201">((nell'ambito del programma europeo Horizon 2020))</ins>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_g">
+                                <num>g)</num>
+                                <content>
+                                    <p>al sostegno agli investimenti in ricerca delle piccole e medie imprese, e in particolare delle societa' nelle quali la maggioranza delle quote o delle azioni del capitale sia posseduta da giovani al di sotto dei 35 anni; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_h">
+                                <num>h)</num>
+                                <content>
+                                    <p>alla valorizzazione di grandi progetti/programmi a medio-lungo termine condotti in partenariato tra imprese e mondo pubblico della ricerca, con l'obiettivo di affrontare le grandi sfide sociali contemporanee; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_i">
+                                <num>i)</num>
+                                <content>
+                                    <p>al supporto e alla incentivazione dei ricercatori che risultino <ins eId="ins_202">((assegnatari di borse di studio, assegni o altre forme similari di sovvenzione dell'Unione europea, ovvero dei progetti finanziati a carico dei fondi per progetti di ricerca di interesse nazionale (PRIN) o del Fondo per gli investimenti della ricerca di base (FIRB) ))</ins>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_57__para_1.__point_l">
+                                <num>l)</num>
+                                <content>
+                                    <p>al sostegno dell'internazionalizzazione delle imprese che partecipano a bandi europei di ricerca. 
+</p>
+                                </content>
+                            </point>
+                        </list>
+                    </paragraph>
+                    <paragraph eId="art_57__para_2">
+                        <num>2.</num>
+                        <content>
+                            <p>Con decreto del Ministro dell'istruzione, dell'universita' e della ricerca, di concerto con il Ministro dell'economia e delle finanze, sono individuate le risorse disponibili <ins eId="ins_204">((nel FAR))</ins> da destinare agli interventi di cui al comma 1. Dette risorse sono versate all'entrata del bilancio dello Stato per essere riassegnate all'apposito programma dello stato di previsione del Ministero dell'istruzione, dell'universita' e della ricerca per le finalita' di cui al presente articolo. Il Ministro dell'economia e delle finanze e' autorizzato ad apportare con propri decreti le occorrenti variazioni di bilancio. 
+</p>
+                        </content>
+                    </paragraph>
+                </article>
+                </chapter><chapter eId="chp_VIII">
+                <num>TITOLO III</num>
+                <heading>MISURE PER L'EFFICIENZA DEL SISTEMA GIUDIZIARIO E LA  DEFINIZIONE DEL CONTENZIOSO CIVILE  CAPO I  Giudici ausiliari</heading>
+                <article eId="art_62">
+                    <num>Art. 62.</num>
+                    <heading/>
+                    <paragraph>
+                        <content>
+                            <p>
+ 
+ (Finalita' e ambito di applicazione) 
+ 
+ </p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_62__para_1">
+                        <num>1.</num>
+                        <content>
+                            <p>Al fine di agevolare la definizione dei procedimenti penali e civili, compresi quelli in materia di lavoro e previdenza, secondo le priorita' individuate dai presidenti delle Corti di appello ai sensi dell'articolo 132-bis, comma 2, delle norme di attuazione, di coordinamento e transitorie del <ref eId="content__ref_649" href="/akn/it/act/codice.procedura.penale/presidente.repubblica/1988-09-22/447/!main">codice di procedura penale</ref> ovvero con i programmi previsti dall'<ref eId="content__ref_650" href="/akn/it/act/decretoLegge/stato/2011-07-06/98/!main#art_37-com1">articolo 37, comma 1, del decreto-legge 6 luglio 2011, n. 98</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_651" href="/akn/it/act/legge/stato/2011-07-15/111/!main">legge 15 luglio 2011, n. 111</ref>, si applicano le disposizioni del presente capo. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_62__para_2">
+                        <num>2.</num>
+                        <content>
+                            <p>Le disposizioni del presente capo non si applicano ai procedimenti trattati dalla Corte di appello in unico grado, fatta eccezione per quelli di cui alla <ref eId="content__ref_652" href="/akn/it/act/legge/stato/2001-03-24/89/!main">legge 24 marzo 2001, n. 89</ref>. 
+ 
+ <ins eId="ins_217">((57))</ins>
+                            </p>
+                        </content>
+                    </paragraph>
+                    <paragraph>
+                        <content>
+                            <p>---------------</p>
+                            <p>AGGIORNAMENTO (57)</p>
+                            <p>
+ La Corte Costituzionale, con sentenza 25 gennaio - 17 marzo 2021, n. 41 (in G.U. 1ª s.s. 17/03/2021, n. 11), ha dichiarato "l'illegittimita' costituzionale degli <ref eId="653" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_62">artt. 62</ref>, <ref eId="654" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_63">63</ref>, <ref eId="655" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_64">64</ref>, <ref eId="656" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_65">65</ref>, <ref eId="657" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_66">66</ref>, <ref eId="658" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_67">67</ref>, <ref eId="659" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_68">68</ref>, <ref eId="660" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_69">69</ref>, <ref eId="661" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_70">70</ref>, <ref eId="662" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_71">71</ref> e <ref eId="663" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_72">72 del decreto-legge 21 giugno 2013 n. 69</ref> (Disposizioni urgenti per il rilancio dell'economia), convertito, con modificazioni, in <ref eId="664" href="/akn/it/act/legge/stato/2013-08-09/98/!main">legge 9 agosto 2013, n. 98</ref>, nella parte in cui non prevedono che essi si applichino fino a quando non sara' completato il riordino del ruolo e delle funzioni della magistratura onoraria nei tempi stabiliti dall'<ref eId="665" href="/akn/it/act/decretoLegislativo/stato/2017-07-13/116/!main#art_32">art. 32 del decreto legislativo 13 luglio 2017, n. 116</ref> (Riforma organica della magistratura onoraria e altre disposizioni sui giudici di pace, nonche' disciplina transitoria relativa ai magistrati onorari in servizio, a norma della <ref eId="666" href="/akn/it/act/legge/stato/2016-04-28/57/!main">legge 28 aprile 2016, n. 57</ref>)". </p>
+                        </content>
+                    </paragraph>
+                </article>
+                </chapter><chapter eId="chp_IX">
+                <num>Capo II</num>
+                <heading>Tirocinio formativo presso gli uffici giudiziari</heading>
+                <article eId="art_73">
+                    <num>Art. 73.</num>
+                    <heading>(Formazione presso gli uffici giudiziari)</heading>
+                    <paragraph eId="art_73__para_1">
+                        <num>1.</num>
+                        <content>
+                            <p>I laureati in giurisprudenza all'esito di un corso di durata almeno quadriennale <ins eId="ins_228">((e coloro che sono iscritti al medesimo corso e hanno superato tutti gli esami previsti,))</ins>, in possesso dei requisiti di onorabilita' di cui all'<ref eId="content__ref_817" href="/akn/it/act/regio.decreto/stato/1941-01-30/12/!main#art_42ter-com2-letg">articolo 42-ter, secondo comma, lettera g), del regio decreto 30 gennaio 1941, n. 12</ref>, che abbiano riportato una media di almeno 27/30 negli esami di diritto costituzionale, diritto privato, diritto processuale civile, diritto commerciale, diritto penale, diritto processuale penale, diritto del lavoro e diritto amministrativo, ovvero un punteggio di laurea non inferiore a 105/110 e che non abbiano compiuto i trenta anni di eta', possono accedere, a domanda e per una sola volta, a un periodo di formazione teorico-pratica presso la Corte di cassazione, le Corti di appello, i tribunali ordinari, la Procura generale presso la Corte di cassazione, gli uffici requirenti di primo e secondo grado, gli uffici e i tribunali di sorveglianza e i tribunali per i minorenni della durata complessiva di diciotto mesi. PERIODO SOPPRESSO DAL <ref eId="content__ref_818" href="/akn/it/act/decretoLegge/stato/2014-06-24/90/!main">D.L. 24 GIUGNO 2014, N. 90</ref>, CONVERTITO, CON MODIFICAZIONI, DALLA <ref eId="content__ref_819" href="/akn/it/act/legge/stato/2014-08-11/114/!main">L. 11 AGOSTO 2014, N. 114</ref>. I laureati, con i medesimi requisiti, possono accedere a un periodo di formazione teorico-pratica, della stessa durata, anche presso il Consiglio di Stato, sia nelle sezioni giurisdizionali che consultive, e i Tribunali Amministrativi Regionali. La Regione Siciliana e le province autonome di Trento e di Bolzano, nell'ambito della propria autonomia statutaria e delle norme di attuazione, attuano l'istituto dello stage formativo e disciplinano le sue modalita' di svolgimento presso il Consiglio di Giustizia amministrativa per la Regione Siciliana e presso il Tribunale Regionale di Giustizia amministrativa di Trento e la sezione autonoma di Bolzano. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_2">
+                        <num>2.</num>
+                        <content>
+                            <p>Quando non e' possibile avviare al periodo di formazione tutti gli aspiranti muniti dei requisiti di cui al comma 1 si riconosce preferenza, nell'ordine, <ins eId="ins_229">((a coloro che hanno conseguito la laurea,))</ins> alla media degli esami indicati, al punteggio di laurea e alla minore eta' anagrafica. A parita' dei requisiti previsti dal primo periodo si attribuisce preferenza ai corsi di perfezionamento in materie giuridiche successivi alla laurea. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_3">
+                        <num>3.</num>
+                        <content>
+                            <p>Per l'accesso allo stage i soggetti di cui al comma 1 presentano domanda ai capi degli uffici giudiziari con allegata documentazione comprovante il possesso dei requisiti di cui al predetto comma, anche a norma degli <ref eId="content__ref_820" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/2000-12-28/445/!main#art_46">articoli 46</ref> e <ref eId="content__ref_821" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/2000-12-28/445/!main#art_47">47 del decreto del Presidente della Repubblica 28 dicembre 2000, n. 445</ref>. Nella domanda puo' essere espressa una preferenza ai fini dell'assegnazione, di cui si tiene conto compatibilmente con le esigenze dell'ufficio. Per il Consiglio di Stato, il Consiglio di Giustizia amministrativa per la Regione Siciliana, il Tribunale Amministrativo Regionale per la Regione Autonoma del Trentino Alto-Adige, i Tribunali Amministrativi Regionali la preferenza si esprime con riferimento ad una o piu' sezioni in cui sono trattate specifiche materie. (1) 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_4">
+                        <num>4.</num>
+                        <content>
+                            <p>Gli ammessi allo stage sono affidati a un magistrato che ha espresso la disponibilita' ovvero, quando e' necessario assicurare la continuita' della formazione, a un magistrato designato dal capo dell'ufficio. Gli ammessi assistono e coadiuvano il magistrato nel compimento delle ordinarie attivita'. Il magistrato non puo' rendersi affidatario di piu' di due ammessi. Il ministero della giustizia fornisce agli ammessi allo stage le dotazioni strumentali, li pone in condizioni di accedere ai sistemi informatici ministeriali e fornisce loro la necessaria assistenza tecnica. Per l'acquisto di dotazioni strumentali informatiche per le necessita' di cui al quarto periodo e' autorizzata una spesa unitaria non superiore a 400 euro. Nel corso degli ultimi sei mesi del periodo di formazione il magistrato puo' chiedere l'assegnazione di un nuovo ammesso allo stage al fine di garantire la continuita' dell'attivita' di assistenza e ausilio.
+L'attivita' di magistrato formatore e' considerata ai fini della valutazione di professionalita' di cui all'<ref eId="content__ref_822" href="/akn/it/act/decretoLegislativo/stato/2006-04-05/160/!main#art_11-com2">articolo 11, comma 2, del decreto legislativo 5 aprile 2006, n. 160</ref>, nonche' ai fini del conferimento di incarichi direttivi e semidirettivi di merito.
+L'attivita' di magistrato formatore espletata nell'ambito dei periodi formativi dei laureati presso gli organi della Giustizia amministrativa non si considera ai fini dei passaggi di qualifica di cui al capo II del titolo II della <ref eId="content__ref_823" href="/akn/it/act/legge/stato/1982-04-27/186/!main">legge 27 aprile 1982, n. 186</ref>, e successive modificazioni, ne' ai fini del conferimento delle funzioni di cui all'articolo 6, quinto comma, della medesima legge. Al magistrato formatore non spetta alcun compenso aggiuntivo o rimborso spese per lo svolgimento dell'attivita' formativa. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_5">
+                        <num>5.</num>
+                        <content>
+                            <p>L'attivita' degli ammessi allo stage si svolge sotto la guida e il controllo del magistrato e nel rispetto degli obblighi di riservatezza e di riserbo riguardo ai dati, alle informazioni e alle notizie acquisite durante il periodo di formazione, con obbligo di mantenere il segreto su quanto appreso in ragione della loro attivita' e astenersi dalla deposizione testimoniale. Essi sono ammessi ai corsi di formazione decentrata organizzati per i magistrati dell'ufficio ed ai corsi di formazione decentrata loro specificamente dedicati e organizzati con cadenza almeno semestrale secondo programmi che sono indicati per la formazione decentrata da parte della Scuola superiore della magistratura. I laureati ammessi a partecipare al periodo di formazione teorico-pratica presso il Consiglio di Stato, il Consiglio di Giustizia amministrativa per la Regione Siciliana, i Tribunali Amministrativi Regionali e il Tribunale Amministrativo Regionale per la Regione Autonoma del Trentino Alto-Adige sono ammessi ai corsi di formazione organizzati dal Consiglio di Presidenza della Giustizia Amministrativa. (1) 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_5-bis">
+                        <num>5-bis.</num>
+                        <content>
+                            <p>L'attivita' di formazione degli ammessi allo stage e' condotta in collaborazione con i consigli dell'Ordine degli avvocati e con il Consiglio nazionale forense relativamente agli uffici di legittimita', nonche' con le Scuole di specializzazione per le professioni legali, secondo le modalita' individuate dal Capo dell'Ufficio, qualora gli stagisti ammessi risultino anche essere iscritti alla pratica forense o ad una Scuola di specializzazione per le professioni legali. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_6">
+                        <num>6.</num>
+                        <content>
+                            <p>Gli ammessi allo stage hanno accesso ai fascicoli processuali, partecipano alle udienze del processo, anche non pubbliche e dinanzi al collegio, nonche' alle camere di consiglio, salvo che il giudice ritenga di non ammetterli; non possono avere accesso ai fascicoli relativi ai procedimenti rispetto ai quali versano in conflitto di interessi per conto proprio o di terzi, ivi compresi i fascicoli relativi ai procedimenti trattati dall'avvocato presso il quale svolgono il tirocinio. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_7">
+                        <num>7.</num>
+                        <content>
+                            <p>Gli ammessi allo stage non possono esercitare attivita' professionale innanzi l'ufficio ove lo stesso si svolge, ne' possono rappresentare o difendere, anche nelle fasi o nei gradi successivi della causa, le parti dei procedimenti che si sono svolti dinanzi al magistrato formatore o assumere da costoro qualsiasi incarico professionale. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_8">
+                        <num>8.</num>
+                        <content>
+                            <p>Lo svolgimento dello stage non da' diritto ad alcun compenso e non determina il sorgere di alcun rapporto di lavoro subordinato o autonomo ne' di obblighi previdenziali e assicurativi. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_8-bis">
+                        <num>8-bis.</num>
+                        <content>
+                            <p>Agli ammessi allo stage e' attribuita, ai sensi del comma 8-ter, una borsa di studio determinata in misura non superiore ad euro 400 mensili e, comunque, nei limiti della quota prevista dall'<ref eId="content__ref_824" href="/akn/it/act/decretoLegge/stato/2008-09-16/143/!main#art_2-com7-letb">articolo 2, comma 7, lettera b), del decreto-legge 16 settembre 2008, n. 143</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_825" href="/akn/it/act/legge/stato/2008-11-13/181/!main">legge 13 novembre 2008, n. 181</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_8-ter">
+                        <num>8-ter.</num>
+                        <content>
+                            <p>Il Ministro della giustizia, di concerto con il Ministro dell'economia e delle finanze, con decreto di natura non regolamentare, determina annualmente l'ammontare delle risorse destinate all'attuazione degli interventi di cui al comma 8-bis del presente articolo sulla base delle risorse disponibili di cui all'<ref eId="content__ref_826" href="/akn/it/act/decretoLegge/stato/2008-09-16/143/!main#art_2-com7-letb">articolo 2, comma 7, lettera b), del decreto-legge 16 settembre 2008, n. 143</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_827" href="/akn/it/act/legge/stato/2008-11-13/181/!main">legge 13 novembre 2008, n. 181</ref>, i requisiti per l'attribuzione della borsa di studio di cui al comma 8-bis, sulla base dell'indicatore della situazione economica equivalente (ISEE) calcolato per le prestazioni erogate agli studenti nell'ambito del diritto allo studio universitario, nonche' i termini e le modalita' di presentazione della dichiarazione sostitutiva unica. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_9">
+                        <num>9.</num>
+                        <content>
+                            <p>Lo stage puo' essere interrotto in ogni momento dal capo dell'ufficio, anche su proposta del magistrato formatore, per sopravvenute ragioni organizzative o per il venir meno del rapporto fiduciario, anche in relazione ai possibili rischi per l'indipendenza e l'imparzialita' dell'ufficio o la credibilita' della funzione giudiziaria, nonche' per l'immagine e il prestigio dell'ordine giudiziario. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_10">
+                        <num>10.</num>
+                        <content>
+                            <p>Lo stage puo' essere svolto contestualmente ad altre attivita', compreso il dottorato di ricerca, il tirocinio per l'accesso alla professione di avvocato o di notaio e la frequenza dei corsi delle scuole di specializzazione per le professioni legali, purche' con modalita' compatibili con il conseguimento di un'adeguata formazione.
+Il contestuale svolgimento del tirocinio per l'accesso alla professione forense non impedisce all'avvocato presso il quale il tirocinio si svolge di esercitare l'attivita' professionale innanzi al magistrato formatore. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_11">
+                        <num>11.</num>
+                        <content>
+                            <p>Il magistrato formatore redige, al termine dello stage, una relazione sull'esito del periodo di formazione e la trasmette al capo dell'ufficio. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_11-bis">
+                        <num>11-bis.</num>
+                        <content>
+                            <p>L'esito positivo dello stage, come attestato a norma del comma 11, costituisce titolo per l'accesso al concorso per magistrato ordinario, a norma dell'<ref eId="content__ref_828" href="/akn/it/act/decretoLegislativo/stato/2006-04-05/160/!main#art_2">articolo 2 del decreto legislativo 5 aprile 2006, n. 160</ref>, e successive modificazioni. I soggetti assunti dall'amministrazione giudiziaria nell'ambito dei concorsi per il reclutamento a tempo determinato di personale con il profilo di addetto all'ufficio per il processo banditi ai sensi dell'<ref eId="content__ref_829" href="/akn/it/act/decretoLegge/stato/2021-06-09/80/!main#art_14">articolo 14 del decreto-legge 9 giugno 2021, n. 80</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_830" href="/akn/it/act/legge/stato/2021-08-06/113/!main">legge 6 agosto 2021, n. 113</ref>, qualora al momento dell'assunzione stiano ancora espletando lo stage, possono richiedere che, ai fini del riconoscimento del titolo di cui al primo periodo, oltre al periodo di stage svolto sino all'assunzione, sia computato anche il successivo periodo di lavoro a tempo determinato presso l'amministrazione giudiziaria, sino al raggiungimento dei diciotto mesi di durata complessiva richiesti. Costituisce altresi' titolo idoneo per l'accesso al concorso per magistrato ordinario lo svolgimento del tirocinio professionale per diciotto mesi presso l'Avvocatura dello Stato, sempre che sussistano i requisiti di merito di cui al comma 1 e che sia attestato l'esito positivo del tirocinio. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_12">
+                        <num>12.</num>
+                        <content>
+                            <p>COMMA SOPPRESSO DALLA <ref eId="content__ref_831" href="/akn/it/act/legge/stato/2013-08-09/98/!main">L. 9 AGOSTO 2013, N. 98</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_13">
+                        <num>13.</num>
+                        <content>
+                            <p>Per l'accesso alla professione di avvocato e di notaio l'esito positivo dello stage di cui al presente articolo e' valutato per il periodo di un anno ai fini del compimento del periodo di tirocinio professionale ed e' valutato per il medesimo periodo ai fini della frequenza dei corsi della scuola di specializzazione per le professioni legali, fermo il superamento delle verifiche intermedie e delle prove finali d'esame di cui all'<ref eId="content__ref_832" href="/akn/it/act/decretoLegislativo/stato/1997-11-17/398/!main#art_16">articolo 16 del decreto legislativo 17 novembre 1997, n. 398</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_14">
+                        <num>14.</num>
+                        <content>
+                            <p>L'esito positivo dello stage costituisce titolo di preferenza a parita' di merito, a norma dell'<ref eId="content__ref_833" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1994-05-09/487/!main#art_5">articolo 5 del decreto del Presidente della Repubblica 9 maggio 1994, n. 487</ref>, nei concorsi indetti dall'amministrazione della giustizia, dall'amministrazione della giustizia amministrativa e dall'Avvocatura dello Stato. Per i concorsi indetti da altre amministrazioni dello Stato l'esito positivo del periodo di formazione costituisce titolo di preferenza a parita' di titoli e di merito. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_15">
+                        <num>15.</num>
+                        <content>
+                            <p>L'esito positivo dello stage costituisce titolo di preferenza per la nomina a giudice onorario di tribunale e a vice procuratore onorario. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_16">
+                        <num>16.</num>
+                        <content>
+                            <p>All'<ref eId="content__ref_834" href="/akn/it/act/legge/stato/1991-11-21/374/!main#art_5">articolo 5 della legge 21 novembre 1991, n. 374</ref>, dopo il comma 2 e' inserito il seguente comma: "2-bis. La disposizione di cui al comma 2 si applica anche a coloro che hanno svolto con esito positivo lo stage presso gli uffici giudiziari". 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_17">
+                        <num>17.</num>
+                        <content>
+                            <p>Al fine di favorire l'accesso allo stage e' in ogni caso consentito l'apporto finanziario di terzi, anche mediante l'istituzione di apposite borse di studio, sulla base di specifiche convenzioni stipulate con i capi degli uffici, o loro delegati, nel rispetto delle disposizioni del presente articolo. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_18">
+                        <num>18.</num>
+                        <content>
+                            <p>I capi degli uffici giudiziari di cui al presente articolo quando stipulano le convenzioni previste dall'<ref eId="content__ref_835" href="/akn/it/act/decretoLegge/stato/2011-07-06/98/!main#art_37">articolo 37 del decreto- legge 6 luglio 2011, n. 98</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_836" href="/akn/it/act/legge/stato/2011-07-15/111/!main">legge 15 luglio 2011, n. 111</ref>, devono tenere conto delle domande presentate dai soggetti in possesso dei requisiti di cui al comma 1. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_19">
+                        <num>19.</num>
+                        <content>
+                            <p>L'esito positivo dello stage presso gli uffici della Giustizia amministrativa, come attestato a norma del comma 11, e' equiparato a tutti gli effetti a quello svolto presso gli uffici della Giustizia ordinaria. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_73__para_20">
+                        <num>20.</num>
+                        <content>
+                            <p>La domanda di cui al comma 3 non puo' essere presentata prima del decorso del termine di trenta giorni dalla data di entrata in vigore della legge di conversione del presente decreto. 
+ (50) 
+ 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph>
+                        <content>
+                            <p>-------------</p>
+                            <p>AGGIORNAMENTO (1)</p>
+                            <p>
+ La <ref eId="837" href="/akn/it/act/legge/stato/2013-08-09/98/!main">L. 9 agosto 2013, n. 98</ref> ha disposto (con l'art. 1, comma 1) che al terzo periodo del comma 3 del presente articolo "le parole: «Tribunale Regionale di Giustizia amministrativa per la Regione Autonoma del Trentino Alto Adige» sono sostituite dalle seguenti: «Tribunale Regionale di Giustizia amministrativa di Trento e la sezione autonoma di Bolzano»" e che al terzo periodo del comma 5 del presente articolo "le parole: «Tribunale Regionale di Giustizia amministrativa per la Regione Autonoma del Trentino Alto Adige» sono sostituite dalle seguenti: «Tribunale Regionale di Giustizia amministrativa di Trento e la sezione autonoma di Bolzano»". </p>
+                            <p>-------------</p>
+                            <p>AGGIORNAMENTO (50)</p>
+                            <p>
+ Il <ref eId="838" href="/akn/it/act/decretoLegge/stato/2020-04-08/22/!main">D.L. 8 aprile 2020, n. 22</ref> ha disposto (con l'art. 6, comma 3) che "Durante il periodo di sospensione delle udienze dovuto all'emergenza epidemiologica determinata dal diffondersi del COVID-19, sono sospese tutte le attivita' formative dei tirocini, di cui all'<ref eId="839" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_73">articolo 73 del decreto-legge 21 giugno 2013, n. 69</ref>, convertito, con modificazioni, dalla <ref eId="840" href="/akn/it/act/legge/stato/2013-08-09/98/!main">legge 9 agosto 2013, n. 98</ref>, all'interno degli uffici giudiziari". </p>
+                        </content>
+                    </paragraph>
+                </article>
+            </chapter><chapter eId="chp_X">
+                <num>Capo III</num>
+                <heading>((Modifiche all'organico dei magistrati addetti alla Corte di cassazione))</heading>
+                <article eId="art_74">
+                    <num>Art. 74.</num>
+                    <heading>
+                        <ins eId="ins_230">(( (Magistrati destinati all'ufficio del massimario e del ruolo della Corte di cassazione con compiti di assistente di studio) ))</ins>
+                    </heading>
+                    <paragraph>
+                        <content>
+                            <p>((</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_74__para_1">
+                        <num>1.</num>
+                        <list>
+                            <intro eId="art_74__para_1__intro_1">
+                                <p>All'articolo 115 dell'ordinamento giudiziario, di cui al <ref eId="content__ref_841" href="/akn/it/act/regio.decreto/stato/1941-01-30/12/!main">regio decreto 30 gennaio 1941, n. 12</ref>, e successive modificazioni, sono apportate le seguenti modificazioni: 
+ </p>
+                            </intro>
+                            <point eId="art_74__para_1.__point_a">
+                                <num>a)</num>
+                                <content>
+                                    <p>le parole: "trentasette magistrati destinati all'ufficio del massimario e del ruolo" sono sostituite dalle seguenti: "sessantasette magistrati destinati all'ufficio del massimario e del ruolo, anche con compiti di assistente di studio"; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_74__para_1.__point_b">
+                                <num>b)</num>
+                                <content>
+                                    <p>e' aggiunto, in fine, il seguente comma: 
+ "Il Primo Presidente della Corte di cassazione, tenuto conto delle esigenze dell'ufficio, osservati i criteri stabiliti dal Consiglio superiore della magistratura, anno per anno puo' destinare fino a trenta magistrati addetti all'ufficio del massimario e del ruolo alle sezioni della Corte con compiti di assistente di studio. I magistrati con compiti di assistente di studio possono assistere alle camere di consiglio della sezione della Corte cui sono destinati, senza possibilita' di prendere parte alla deliberazione o di esprimere il voto sulla decisione". 
+</p>
+                                </content>
+                            </point>
+                        </list>
+                    </paragraph>
+                    <paragraph eId="art_74__para_2">
+                        <num>2.</num>
+                        <content>
+                            <p>In sede di prima applicazione dell'articolo 115 dell'ordinamento giudiziario, di cui al <ref eId="content__ref_842" href="/akn/it/act/regio.decreto/stato/1941-01-30/12/!main">regio decreto 30 gennaio 1941, n. 12</ref>, come da ultimo modificato dal comma 1 del presente articolo, e fino allo scadere del quinto anno successivo alla data di entrata in vigore della legge di conversione del presente decreto, il Primo Presidente della Corte di cassazione, al fine di garantire la piu' celere definizione dei procedimenti pendenti, destina almeno la meta' dei magistrati addetti all'ufficio del massimario e del ruolo, e non piu' di quaranta, alle sezioni civili con compiti di assistente di studio. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_74__para_3">
+                        <num>3.</num>
+                        <content>
+                            <p>Entro sessanta giorni dalla data di entrata in vigore della legge di conversione del presente decreto, il Consiglio superiore della magistratura stabilisce i criteri per la destinazione dei magistrati addetti all'ufficio del massimario e del ruolo alle sezioni della Corte di cassazione con compiti di assistente di studio. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_74__para_4">
+                        <num>4.</num>
+                        <content>
+                            <p>Con cadenza annuale il Primo Presidente della Corte di cassazione informa il Consiglio superiore della magistratura e, per le competenze di organizzazione e funzionamento dei servizi relativi alla giustizia, il Ministero della giustizia del numero e dell'attivita' svolta dai magistrati addetti all'ufficio del massimario e del ruolo destinati alle sezioni della Corte con compiti di assistente di studio. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_74__para_5">
+                        <num>5.</num>
+                        <content>
+                            <p>Al <ref eId="content__ref_843" href="/akn/it/act/decretoLegislativo/stato/2006-01-23/24/!main">decreto legislativo 23 gennaio 2006, n. 24</ref>, l'allegato 2 e' sostituito dall'allegato A annesso al presente decreto. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_74__para_6">
+                        <num>6.</num>
+                        <content>
+                            <p>I procedimenti di prima copertura dei posti aggiunti alla pianta organica per la Corte di cassazione ai sensi del presente articolo devono essere conclusi entro il termine di centottanta giorni dalla data di entrata in vigore della legge di conversione del presente decreto. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph>
+                        <content>
+                            <p> 7. Con decreto del Ministro della giustizia, da adottare, sentito il Consiglio superiore della magistratura, entro centottanta giorni dalla data di entrata in vigore della legge di conversione del presente decreto, sono determinate le piante organiche degli uffici giudiziari, tenuto conto delle disposizioni del presente articolo))</p>
+                        </content>
+                    </paragraph>
+                </article>
+            </chapter></body></act></akomaNtoso>

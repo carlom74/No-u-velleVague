@@ -3,7 +3,7 @@
  */
 import type { Articolo, Nodo as NodoParser } from './parser.ts';
 
-export type TipoPartizione = 'atto'|'libro'|'parte'|'titolo'|'capo'|'sezione'|'articolo'|'comma'|'capoverso'|'lettera'|'numero'|'allegato'|'tabella'|'nota'|'periodo'|'frase'|'parola'|'intervallo'|'elemento'|'testo-citato'|'sconosciuto';
+export type TipoPartizione = 'atto'|'libro'|'parte'|'titolo'|'capo'|'sezione'|'articolo'|'comma'|'capoverso'|'lettera'|'numero'|'allegato'|'tabella'|'nota'|'nota-aggiornamento'|'richiamo-aggiornamento'|'periodo'|'frase'|'parola'|'intervallo'|'elemento'|'testo-citato'|'sconosciuto';
 export interface Diagnostica { codice:string; severita:'info'|'avviso'|'errore'; messaggio:string; percorso?:string }
 export interface ProfiloStrutturale {
   id:string; commiNumerati:boolean; partizioni:TipoPartizione[]; alfabetoLettere:string[];
@@ -44,7 +44,7 @@ export interface AttoCanonico {
   schemaVersion:'1.1.0'; id:string; identita:{ urn:string|null; titolo:string|null; tipo:string|null; numero:string|null; data:string|null; versione:string|null };
   fonte:{ tipo:'normattiva-html'|'akn'; acquisitaIl:string; nomeFile?:string; xmlOriginale?:string };
   profilo:ProfiloStrutturale; radice:NodoNormativo; diagnostica:Diagnostica[];
-  indiceEid:Record<string,string[]>; statistiche:{ nodi:number; testoCaratteri:number; nodiXml?:number; partizioniNormative?:number; partizioniNovellabili?:number };
+  indiceEid:Record<string,string[]>; statistiche:{ nodi:number; testoCaratteri:number; nodiXml?:number; partizioniNormative?:number; partizioniNovellabili?:number; testoApparatoCaratteri?:number };
 }
 const slug=(s:string)=>s.normalize('NFKD').replace(/[^\w.-]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'nodo';
 function node(id:string,tipo:TipoPartizione,etichetta:string|null,testo:string,origine:NodoNormativo['origine'],figli:NodoNormativo[]=[]):NodoNormativo {
@@ -105,10 +105,13 @@ function xmlNode(el:Element,path:string,diagnostica:Diagnostica[],eidSeen:Map<st
  const eid=el.getAttribute('eId'),sourceId=el.getAttribute('id');
  const id=`${path}/${slug(sourceId||eid||`${local}-${Array.from(el.parentElement?.children||[]).indexOf(el)+1}`)}`;
  const childElements=elementChildren(el),num=childElements.find(c=>localName(c)==='num'),heading=childElements.find(c=>localName(c)==='heading');
- const children=childElements.filter(c=>!IGNORE.has(localName(c))&&!['num','heading'].includes(localName(c))).map((c,i)=>xmlNode(c,`${id}/${localName(c)}-${i+1}`,diagnostica,eidSeen));
+ let children=childElements.filter(c=>!IGNORE.has(localName(c))&&!['num','heading'].includes(localName(c))).map((c,i)=>xmlNode(c,`${id}/${localName(c)}-${i+1}`,diagnostica,eidSeen));
  let label=num?.textContent?.replace(/\s+/g,' ').trim()||null;
- let bodyText=directText(el),headingText=heading?.textContent?.replace(/\s+/g,' ').trim()||null;
+ let bodyText=directText(el),headingText=heading?.textContent?.replace(/[\r\n\t]+/g,' ').trim()||null;
  const insertedParagraph=local==='paragraph'&&!label&&/^\s*\(\(\s*\d+(?:-[a-z]+)?\s*\./i.test(bodyText);
+ const updateMatch=local==='paragraph'?/^\s*-{3,}\s*AGGIORNAMENTO\s*\((\d+)\)\s*([\s\S]*)$/i.exec(bodyText):null;
+ const referenceMatch=local==='paragraph'?/^\s*\(\(\s*(\d+)\s*\)\)\s*$/.exec(bodyText):null;
+ if(updateMatch)tipo='nota-aggiornamento';if(referenceMatch)tipo='richiamo-aggiornamento';
  if(insertedParagraph){const m=/^\s*\(\(\s*(\d+(?:-[a-z]+)?)\.\s*/i.exec(bodyText);if(m){label=`${m[1]}.`;bodyText=bodyText.slice(m[0].length).replace(/\s*\)\)\s*$/,'').trim();}}
  let headingInserted:{rubric:string|null;text:string}|null=null;
  if(local==='article'&&headingText&&/^\s*\(\(/.test(headingText)){
@@ -117,11 +120,12 @@ function xmlNode(el:Element,path:string,diagnostica:Diagnostica[],eidSeen:Map<st
   const pm=/^(\d+(?:-[a-z]+)?)\.\s*([\s\S]*)$/i.exec(rest);
   if(pm){const para=node(`${id}/paragraph-inserted-${pm[1]}`,'comma',`${pm[1]}.`,pm[2].replace(/\s*\)\)\s*$/,'').trim(),'akn',[]);para.metadati={inserito:true,origineInserimento:'akn-heading-ins',marcatoriNormattiva:'((...))'};children.push(para);}
  }
- if(local==='paragraph'&&/^\s*\(\(\s*\d+\s*\)\)\s*$/.test(bodyText))tipo='elemento';
- const x=node(id,tipo,label,bodyText,'akn',children);x.eId=eid;x.identificativoSorgente=sourceId||null;x.rubrica=headingText;
+ const x=node(id,tipo,label,updateMatch?updateMatch[2].trim():bodyText,'akn',children);x.eId=eid;x.identificativoSorgente=sourceId||null;x.rubrica=local==='chapter'?headingText:(headingText?headingText.replace(/\s+/g,' ').trim():null);x.metadati={...x.metadati,idModelloSorgente:id};
  if(insertedParagraph||headingInserted)x.metadati={...x.metadati,inserito:true,origineInserimento:headingInserted?'akn-heading-ins':'akn-paragraph-ins',marcatoriNormattiva:'((...))'};
- if(tipo==='elemento'&&local==='paragraph')x.metadati={...x.metadati,marcatoreAggiornamento:true,nonNovellabile:true};
+ if(updateMatch)x.metadati={...x.metadati,tipoContenuto:'nota_aggiornamento',numeroAggiornamento:updateMatch[1],nonNovellabile:true,classificazione:'apparato_aggiornamenti'};
+ if(referenceMatch)x.metadati={...x.metadati,tipoContenuto:'richiamo_aggiornamento',numeroAggiornamento:referenceMatch[1],nonNovellabile:true,classificazione:'apparato_aggiornamenti'};
  for(const a of Array.from(el.attributes))x.attributi[a.name]=a.value;
+ if(local==='article'){const notes=children.filter(c=>c.tipo==='nota-aggiornamento').map(c=>({id:c.id,numero:c.metadati.numeroAggiornamento||null,testo:c.testo,fonte:'Normattiva',richiamata:false}));const refs=children.filter(c=>c.tipo==='richiamo-aggiornamento').map(c=>({id:c.id,numero:c.metadati.numeroAggiornamento||null,testoOriginale:c.testo}));const byNumber=new Map(notes.filter(n=>n.numero).map(n=>[String(n.numero),n]));refs.forEach(r=>{const note=byNumber.get(String(r.numero));if(note)note.richiamata=true;});const inlineRefs:{nodoId:string;numero:string;marcatore:string}[]=[];const collect=(n:NodoNormativo)=>{const re=/\(\(\s*(\d+)\s*\)\)/g;let m:RegExpExecArray|null;while((m=re.exec(n.testo||'')))inlineRefs.push({nodoId:n.id,numero:m[1],marcatore:m[0]});n.figli.forEach(collect);};children.filter(c=>!['nota-aggiornamento','richiamo-aggiornamento'].includes(c.tipo)).forEach(collect);inlineRefs.forEach(r=>{const note=byNumber.get(String(r.numero));if(note)note.richiamata=true;});x.metadati={...x.metadati,noteAggiornamento:notes,richiamiAggiornamento:[...refs,...inlineRefs],apparatoAggiornamenti:{conteggioNote:notes.length,conteggioRichiami:refs.length+inlineRefs.length}};x.figli=children.filter(c=>!['nota-aggiornamento','richiamo-aggiornamento'].includes(c.tipo));}
  if(eid){const paths=eidSeen.get(eid)||[];paths.push(id);eidSeen.set(eid,paths);}
  if(tipo==='sconosciuto'){x.contenutoNonInterpretato=new XMLSerializer().serializeToString(el);diagnostica.push({codice:'akn-elemento-non-mappato',severita:'info',messaggio:`Elemento AKN non mappato: ${local}; conservato integralmente.`,percorso:id});}
  if(local==='hcontainer'&&el.getAttribute('name'))x.metadati={...x.metadati,nomeContenitore:el.getAttribute('name')};
@@ -142,8 +146,8 @@ const REPEALED_MARKERS:{scope:TipoPartizione;status:string;re:RegExp}[]=[
 export function rilevaStatoPartizione(tipo:TipoPartizione,testo:string):string|null{const t=String(testo||''),marker=REPEALED_MARKERS.find(x=>x.scope===tipo&&x.re.test(t));return marker?(/SOPPRESS/i.test(t)?'soppressa':'abrogata'):null;}
 function testoDiscendente(n:NodoNormativo):string{return [n.rubrica||'',n.testo||'',...n.figli.map(testoDiscendente)].join(' ');}
 function classificaNodoArticolato(n:NodoNormativo,parentBlocked=false):void {
- const markerSource=['articolo','titolo','capo'].includes(n.tipo)?(n.figli.map(testoDiscendente).find(t=>t.trim())||testoDiscendente(n)):(n.testo||'');
- const status=rilevaStatoPartizione(n.tipo,markerSource),cited=!!n.citato||!!n.metadati.sottoalberoCitato;
+ const markerCandidates=['articolo','titolo','capo'].includes(n.tipo)?[n.etichetta||'',n.rubrica||'',n.testo||'',...n.figli.map(testoDiscendente)]:[n.testo||''];
+ const status=markerCandidates.map(t=>rilevaStatoPartizione(n.tipo,t)).find(Boolean)||null,cited=!!n.citato||!!n.metadati.sottoalberoCitato;
  const group=['libro','parte','titolo','capo','sezione'].includes(n.tipo),normative=NORMATIVE_TYPES.has(n.tipo),abrogableContainer=['titolo','capo'].includes(n.tipo),blocked=parentBlocked||!!status||cited;
  n.metadati={...n.metadati,classificazione:cited?'testo-citato':group?'struttura_articolato':normative?'articolato_vigente':n.tipo==='allegato'?'allegato_non_novellabile':'elemento_accessorio',statoVigenza:status||(parentBlocked?'contenuto_di_partizione_non_vigente':'vigente_non_attestato'),novellabile:(normative||abrogableContainer)&&!blocked,motivazioneNonNovellabile:cited?'Testo citato: non è parte dell’articolato modificabile.':status?'La fonte identifica espressamente la partizione come abrogata o soppressa.':parentBlocked?'La partizione appartiene a un contenitore abrogato o soppresso.':group&&!abrogableContainer?'Elemento di articolazione e navigazione: è novellabile la rubrica, non il contenitore.':!normative&&!abrogableContainer?'Elemento documentale o accessorio, non appartenente alle partizioni novellabili.':null};
  n.figli.forEach(c=>classificaNodoArticolato(c,blocked));
@@ -164,19 +168,24 @@ function assegnaIdStabili(n:NodoNormativo,parentSemantico='',parentInterno='atto
  const counts=new Map<string,number>();n.figli.forEach((c,i)=>{const base=stableToken(c,i),count=(counts.get(base)||0)+1;counts.set(base,count);const suffix=`${base}${count>1?`-${count}`:''}`,structural=!['elemento','atto'].includes(c.tipo);let next=structural?(parentSemantico?`${parentSemantico}-${suffix}`:suffix):parentSemantico;if(structural){const seen=(used.get(next)||0)+1;used.set(next,seen);if(seen>1)next=`${next}~${seen}`;}const nextInternal=`${parentInterno}/${suffix}${structural?'':`#${++wrappers.value}`}`;c.id=structural?next:`atto-wrapper${wrappers.value}`;c.idInterno=nextInternal;if(c.citato||n.citato){c.citato=true;c.metadati={...c.metadati,sottoalberoCitato:true};}assegnaIdStabili(c,next,nextInternal,wrappers,used);});
 }
 function finalize(a:AttoCanonico):AttoCanonico {
- a.radice.idInterno='atto';assegnaIdStabili(a.radice,'','atto');const ids=new Map<string,string[]>();let count=0,chars=0,parts=0,editable=0;
- const walk=(n:NodoNormativo)=>{count++;chars+=n.testo.length;if(NORMATIVE_TYPES.has(n.tipo)){parts++;if(n.metadati.novellabile===true)editable++;}if(n.eId){const xs=ids.get(n.eId)||[];xs.push(n.id);ids.set(n.eId,xs);}n.figli.forEach(walk);};walk(a.radice);
+ a.radice.idInterno='atto';assegnaIdStabili(a.radice,'','atto');const sourceToStable=new Map<string,string>();
+ const collectStable=(n:NodoNormativo)=>{const source=n.metadati.idModelloSorgente;if(typeof source==='string')sourceToStable.set(source,n.id);n.figli.forEach(collectStable);};collectStable(a.radice);
+ const remap=(n:NodoNormativo)=>{const refs=n.metadati.richiamiAggiornamento;if(Array.isArray(refs))n.metadati.richiamiAggiornamento=refs.map((r:any)=>r.nodoId?{...r,nodoId:sourceToStable.get(r.nodoId)||r.nodoId}:r);n.figli.forEach(remap);};remap(a.radice);
+ const ids=new Map<string,string[]>();let count=0,chars=0,apparatusChars=0,parts=0,editable=0;
+ const walk=(n:NodoNormativo)=>{count++;chars+=n.testo.length;const notes=n.metadati.noteAggiornamento;if(Array.isArray(notes))apparatusChars+=(notes as any[]).reduce((sum,note)=>sum+String(note.testo||'').length,0);if(NORMATIVE_TYPES.has(n.tipo)){parts++;if(n.metadati.novellabile===true)editable++;}if(n.eId){const xs=ids.get(n.eId)||[];xs.push(n.id);ids.set(n.eId,xs);}n.figli.forEach(walk);};walk(a.radice);
  for(const [eid,paths] of ids)if(paths.length>1){paths.forEach(p=>{const n=findNode(a.radice,p);if(n)n.eIdDuplicato=true;});a.diagnostica.push({codice:'eid-duplicato',severita:'avviso',messaggio:`eId "${eid}" presente ${paths.length} volte: conservate tutte le occorrenze.`});}
- a.indiceEid=Object.fromEntries(ids);a.statistiche={...a.statistiche,nodi:count,testoCaratteri:chars,partizioniNormative:parts,partizioniNovellabili:editable};return a;
+ a.indiceEid=Object.fromEntries(ids);a.statistiche={...a.statistiche,nodi:count,testoCaratteri:chars,testoApparatoCaratteri:apparatusChars,partizioniNormative:parts,partizioniNovellabili:editable};return a;
 }
 
 function findNode(n:NodoNormativo,id:string):NodoNormativo|null {if(n.id===id)return n;for(const c of n.figli){const x=findNode(c,id);if(x)return x;}return null;}
+function splitTitleChapterHeading(headingText:string|null):{titleRubric:string|null;capoLabel:string|null;capoRubric:string|null}{const raw=String(headingText||'').replace(/[\r\n\t]+/g,' ').trim();const m=/\s{2,}CAPO\s+([IVXLCDM]+(?:-[A-Z]+)?)\b\s*/i.exec(raw);const clean=(v:string)=>v.replace(/\s+/g,' ').trim();return m?{titleRubric:clean(raw.slice(0,m.index))||null,capoLabel:`CAPO ${m[1]}`,capoRubric:clean(raw.slice(m.index+m[0].length))||null}:{titleRubric:clean(raw)||null,capoLabel:null,capoRubric:null};}
+function buildBodyHierarchy(elements:Element[],diagnostica:Diagnostica[],seen:Map<string,string[]>):NodoNormativo[]{const parsed=elements.map((e,i)=>xmlNode(e,`atto/body-${localName(e)}-${i+1}`,diagnostica,seen));const out:NodoNormativo[]=[];let currentTitle:NodoNormativo|null=null;for(const n of parsed){if(n.tipo!=='capo'){out.push(n);currentTitle=null;continue;}const num=(n.etichetta||'').replace(/\s+/g,' ').trim();if(/^TITOLO\s+/i.test(num)){const split=splitTitleChapterHeading(n.rubrica);const title=node(`${n.id}/titolo-ricostruito`,'titolo',num.replace(/[.\s]+$/,''),'','ricostruito',[]);title.rubrica=split.titleRubric||n.rubrica;title.metadati={...title.metadati,ricostruitoDaChapter:true,identificativoContenitoreOrigine:n.identificativoSorgente,classificazione:'struttura_articolato'};if(split.capoLabel){n.tipo='capo';n.etichetta=split.capoLabel;n.rubrica=split.capoRubric;n.metadati={...n.metadati,ricostruitoDaChapter:true,livelloOriginale:'chapter',classificazione:'struttura_articolato'};title.figli.push(n);}else title.figli.push(...n.figli);out.push(title);currentTitle=title;continue;}if(/^CAPO\s+/i.test(num)&&currentTitle){n.rubrica=String(n.rubrica||'').replace(/\s+/g,' ').trim();currentTitle.figli.push(n);continue;}n.rubrica=String(n.rubrica||'').replace(/\s+/g,' ').trim();out.push(n);currentTitle=null;}return out;}
 export function daAkn(xml:string,options:{urn?:string|null;nomeFile?:string|null}={}):AttoCanonico {
  const doc=new DOMParser().parseFromString(xml,'application/xml'),pe=doc.querySelector('parsererror');if(pe)throw new Error(`AKN/XML non valido: ${pe.textContent||'errore di parsing'}`);
  const root=doc.documentElement;if(!root)throw new Error('Documento XML vuoto.');const diagnostica:Diagnostica[]=[],seen=new Map<string,string[]>();
  const act=localName(root)==='akomaNtoso'?elementChildren(root).find(e=>['act','bill','doc'].includes(localName(e))):root;if(!act)throw new Error('Contenitore dell’atto non individuato nel documento Akoma Ntoso.');
  const body=elementChildren(act).find(e=>['body','mainBody'].includes(localName(e)));if(!body)throw new Error('Sezione body/mainBody non individuata: impossibile isolare l’articolato in sicurezza.');
- const radice=node('atto','atto',null,'','akn',[]),bodyChildren=elementChildren(body).filter(e=>!IGNORE.has(localName(e))&&!['num','heading'].includes(localName(e)));radice.figli=bodyChildren.map((c,i)=>xmlNode(c,`atto/body-${localName(c)}-${i+1}`,diagnostica,seen));
+ const radice=node('atto','atto',null,'','akn',[]),bodyChildren=elementChildren(body).filter(e=>!IGNORE.has(localName(e))&&!['num','heading'].includes(localName(e)));radice.figli=buildBodyHierarchy(bodyChildren,diagnostica,seen);
  const outside=elementChildren(act).filter(e=>!['body','mainBody','meta'].includes(localName(e))).map(e=>({tipo:localName(e),testo:(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,1000),nonNovellabile:true}));
  radice.metadati={...radice.metadati,tipoDocumentoAkn:localName(act),componentiNonNovellabili:outside};radice.figli.forEach(c=>classificaNodoArticolato(c,false));
  const byLocal=(name:string)=>Array.from(doc.getElementsByTagName('*')).find(e=>localName(e as Element)===name) as Element|undefined;

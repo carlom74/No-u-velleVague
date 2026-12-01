@@ -124,3 +124,10 @@
 - Abrogazione possibile per titoli e capi; rubriche modificabili indipendentemente dal contenitore.
 - Navigazione indice-testo con scroll sul nodo selezionato.
 - Import progetto disponibile solo dalla home.
+
+## 0.7.3 RC1 — Apparato documentale e gerarchia dell'articolato
+- Note `AGGIORNAMENTO (n)` e richiami `((n))` tipizzati e separati dall'articolato.
+- Apparato degli aggiornamenti consultabile in coda all'articolo.
+- Ricostruzione della gerarchia Titolo/Capo per la struttura osservata negli XML Normattiva del D.L. 69/2013.
+- Titoli e Capi abrogabili; rubriche modificabili autonomamente.
+- 42 test Node PASS; test browser predisposto ma non eseguito.

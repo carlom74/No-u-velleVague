@@ -1,0 +1,32 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>v0.7.3 model regression</title><body><h1>Test modello v0.7.3</h1><pre id="result">RUNNING</pre><script type="module">
+import { daAkn } from '../../public/js/model.js';
+import { walk, validateOperation, addIntervention, makeScenario, setScenarioDecision, applyScenario, composeDocument } from '../../public/js/novella-core.js';
+const out=document.querySelector('#result');const checks=[];function check(name,fn){try{const value=fn();if(value!==true)throw new Error(typeof value==='string'?value:'condizione non soddisfatta');checks.push({name,status:'PASS'});}catch(e){checks.push({name,status:'FAIL',error:e.message});}}
+function nodes(root){const a=[];walk(root,n=>a.push(n));return a;}
+async function load(path){const r=await fetch(path);if(!r.ok)throw new Error(`HTTP ${r.status} ${path}`);return daAkn(await r.text(),{nomeFile:path});}
+try{
+ const l241=await load('../fixtures/l241-art2bis-fixture.xml');
+ const a2=nodes(l241.radice).find(n=>n.tipo==='articolo'&&/2-bis/.test(n.etichetta||''));
+ check('L.241 art.2-bis riconosciuto',()=>!!a2);
+ check('Nota aggiornamento 29 separata dal testo normativo',()=>a2?.metadati?.noteAggiornamento?.some(n=>String(n.numero)==='29')===true);
+ check('Richiamo 29 classificato come apparato e non come comma',()=>a2?.metadati?.richiamiAggiornamento?.some(n=>String(n.numero)==='29')===true && !a2.figli.some(n=>n.tipo==='comma'&&/^29/.test(n.etichetta||'')));
+ check('Comma 1-bis vigente conservato come partizione',()=>a2?.figli?.some(n=>n.tipo==='comma'&&/1-bis/.test(n.etichetta||'')&&n.metadati?.inserito===true)===true);
+ const d69=await load('../fixtures/dl69-title-chapters-fixture.xml');
+ const all=nodes(d69.radice);const t1=all.find(n=>n.tipo==='titolo'&&/^TITOLO I$/i.test(n.etichetta||''));
+ check('D.L.69 Titolo I ricostruito',()=>!!t1);
+ check('Titolo I separato dal Capo I',()=>!!t1?.figli?.some(n=>n.tipo==='capo'&&/^CAPO I$/i.test(n.etichetta||'')));
+ check('Capi II e III ricondotti al Titolo I',()=>['II','III'].every(k=>t1?.figli?.some(n=>n.tipo==='capo'&&new RegExp(`^CAPO ${k}$`,'i').test(n.etichetta||''))));
+ check('Titolo II e Titolo III distinti',()=>['II','III'].every(k=>all.some(n=>n.tipo==='titolo'&&new RegExp(`^TITOLO ${k}$`,'i').test(n.etichetta||''))));
+ const t3=all.find(n=>n.tipo==='titolo'&&/^TITOLO III$/i.test(n.etichetta||''));
+ check('Rubrica Titolo III separata dalla rubrica Capo I',()=>!!t3&&/MISURE PER L'EFFICIENZA/.test(t3.rubrica||'')&&!/CAPO I/.test(t3.rubrica||'')&&t3.figli.some(n=>n.tipo==='capo'&&/^CAPO I$/i.test(n.etichetta||'')));
+ const a12=all.find(n=>n.tipo==='articolo'&&/12-bis/.test(n.etichetta||''));
+ check('Art. 12-bis: rubrica separata dal testo inserito',()=>!!a12&&/Sostegno alle imprese creditrici/.test(a12.rubrica||'')&&!/All'articolo 1/.test(a12.rubrica||''));
+ check('Art. 12-bis: contenuto tra doppie parentesi resta normativo',()=>a12?.figli?.some(n=>n.tipo==='comma'&&/^1\./.test(n.etichetta||'')&&n.metadati?.inserito===true)===true);
+ check('Titolo e Capo ammettono abrogazione',()=>validateOperation(d69.radice,'abrogazione',t1.id).esito==='ammessa'&&validateOperation(d69.radice,'abrogazione',t1.figli[0].id).esito==='ammessa');
+ check('Titolo e Capo ammettono modifica rubrica',()=>validateOperation(d69.radice,'sostituzione_rubrica',t1.id,{testoNuovo:'Nuova rubrica'}).esito==='ammessa'&&validateOperation(d69.radice,'sostituzione_rubrica',t1.figli[0].id,{testoNuovo:'Nuova rubrica'}).esito==='ammessa');
+ const state={base:d69,registry:[],relations:[],scenarios:[],activeScenarioId:null};const r=addIntervention(state,'abrogazione',t1.figli[0].id);const sc=makeScenario(state,'Abrogazione capo');setScenarioDecision(sc,r.id,'incluso');
+ check('Simulazione abrogazione capo su copia',()=>applyScenario(state,sc).atto.radice.figli.length===d69.radice.figli.length&&state.base.radice.figli.some(n=>n.tipo==='titolo'&&n.etichetta==='TITOLO I'));
+ check('Formula di abrogazione localizza il capo nel titolo',()=>/Il capo I del titolo I è abrogato/.test(composeDocument(state,sc).text));
+ const failures=checks.filter(x=>x.status==='FAIL');out.textContent=JSON.stringify({version:'0.7.3',passed:checks.length-failures.length,failed:failures.length,checks},null,2);out.dataset.status=failures.length?'FAIL':'PASS';
+}catch(e){out.textContent=JSON.stringify({fatal:e.stack||e.message,checks},null,2);out.dataset.status='FATAL';}
+</script></body></html>

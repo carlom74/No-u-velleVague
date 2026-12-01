@@ -2,3 +2,15 @@
 .nv-aggregation{border-bottom:1px solid var(--nv-line);padding:12px 0;font-size:11px;color:#334b5d}.nv-aggregation-row{display:flex;gap:8px;align-items:flex-start;margin-top:9px;line-height:1.45;color:#526576}.nv-aggregation-row input{margin-top:2px}
 
 .nv-tree-static{padding:9px 10px 6px;margin:10px 0 4px;color:#7b8795;font-size:10px;font-weight:700;letter-spacing:.07em;border-top:1px solid var(--line,#e4e7eb)}.nv-depth.is-inactive{opacity:.78}.nv-node-state{display:block;color:#a35b36;font-size:10px;margin-left:calc(18px + var(--depth)*8px)}.nv-depth .nv-node-state{display:inline;margin-left:6px}.nv-target-text{white-space:pre-wrap}
+
+/* v0.7.3 — apparato documentale degli aggiornamenti */
+.nv-update-apparatus{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line,#d9dee7);border-left:3px solid #8794a8;border-radius:8px;background:rgba(127,140,160,.06);font-size:.9rem}
+.nv-update-head{font-weight:700;color:var(--muted,#596579);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:7px}
+.nv-update-refs{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 8px}
+.nv-update-ref{display:inline-block;padding:2px 7px;border-radius:12px;background:rgba(91,115,153,.12);color:var(--muted,#596579);font-size:.75rem}
+.nv-update-note{border-top:1px solid var(--line,#d9dee7);padding:7px 0}
+.nv-update-note summary{cursor:pointer;font-weight:650;color:var(--text,#263246)}
+.nv-update-note p{margin:7px 0 2px;line-height:1.45;color:var(--muted,#596579);white-space:normal}
+.nv-node-text{white-space:pre-wrap}
+.nv-update-ref{border:0;cursor:pointer;font:inherit}
+.nv-update-ref:hover{filter:brightness(.94);text-decoration:underline}

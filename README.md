@@ -93,3 +93,7 @@ Vedere `RELEASE-STATUS.md`, `TEST-REPORT-V0.7.1.md`, `CHANGELOG-V0.7.1.md` e `CO
 ## Release 0.7.2 RC1
 
 La 0.7.2 RC1 introduce correzioni mirate al parsing semantico dei contenuti inseriti da Normattiva tra doppie parentesi, al trattamento di titoli/capi e alla navigazione indice-testo. Consultare `CHANGELOG-V0.7.2.md` e `RELEASE-STATUS.md`: il browser E2E e il collaudo su GitHub Pages restano da eseguire.
+
+## Release 0.7.3 RC1
+
+La 0.7.3 RC1 introduce la distinzione tra apparato degli aggiornamenti e articolato vigente, la ricostruzione Titolo/Capo e le operazioni su contenitori e rubriche. Consultare `CHANGELOG-V0.7.3.md`, `TEST-REPORT-V0.7.3.md` e `COLLAUDO-MANUALE-V0.7.3.md`. Il test browser DOMParser è predisposto ma deve ancora essere eseguito su browser e su GitHub Pages.

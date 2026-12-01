@@ -1,9 +1,13 @@
-# Release status — 0.7.2 RC1
+# Release status — 0.7.3 RC1
 
-- Baseline: 0.7.1 RC1, conservata separatamente.
-- Build statica: PASS.
-- Test automatici Node: 39 PASS, 0 FAIL.
-- Sintassi JavaScript: PASS.
-- Browser E2E: NON ESEGUITO (tentativo Chromium headless non concluso in tempo utile).
-- GitHub Pages: NON ESEGUITO.
-- Stato: RC parziale per collaudo utente; non dichiarata release completa.
+**Status: RC parziale per collaudo. Non dichiarata release completa.**
+
+- Baseline 0.7.2 conservata.
+- Runtime statico client-side; nessun backend.
+- 42 test Node PASS, 0 FAIL.
+- Controllo TypeScript e build statica PASS.
+- Browser DOMParser NON ESEGUITO nell'ambiente di preparazione.
+- GitHub Pages NON ESEGUITO in questa sessione.
+- Collaudo manuale sui due XML completi richiesto prima della release.
+
+Documenti: `CHANGELOG-V0.7.3.md`, `TEST-REPORT-V0.7.3.md`, `COLLAUDO-MANUALE-V0.7.3.md`.

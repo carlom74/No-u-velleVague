@@ -1,7 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>v0.7.2 parser regression</title><pre id="out">RUNNING</pre>
 <script type="module">
-import {daAkn} from '../../public/js/model.js';
-function walk(root, visit){ if(!root) return; visit(root); for(const child of (root.figli || [])) walk(child, visit); }
+import {daAkn,walk} from '../../public/js/model.js';
 const out=document.querySelector('#out'), results=[];
 const check=(name,fn)=>{try{if(!fn())throw new Error('assertion false');results.push(`PASS ${name}`)}catch(e){results.push(`FAIL ${name}: ${e.message}`)}};
 async function run(){

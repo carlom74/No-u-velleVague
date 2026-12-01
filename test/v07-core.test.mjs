@@ -4,7 +4,7 @@ import {rilevaStatoPartizione} from '../public/js/model.js';
 const node=(id,tipo,etichetta,testo='',figli=[])=>({id,idInterno:id,tipo,etichetta,rubrica:null,testo,eId:null,identificativoSorgente:null,eIdDuplicato:false,origine:'sintetico',attributi:{},figli,contenutoNonInterpretato:null,citato:false,metadati:{novellabile:['articolo','comma','capoverso','lettera','numero'].includes(tipo),classificazione:['articolo','comma','capoverso','lettera','numero'].includes(tipo)?'articolato_vigente':'elemento_accessorio',statoVigenza:'vigente_non_attestato'}});
 const comma=node('art1-com1','comma','1','Il testo vigente disciplina la procedura amministrativa.');const art=node('art1','articolo','1','',[comma]);const base={schemaVersion:'1.0.0',id:'fixture',identita:{urn:'urn:test',titolo:'Legge di prova',tipo:'legge',numero:'1',data:'2020-01-01',versione:'vigente'},fonte:{tipo:'akn',acquisitaIl:'2026-11-18'},profilo:{commiNumerati:true},radice:node('atto','atto',null,'',[art]),diagnostica:[],statistiche:{nodi:3,testoCaratteri:52}};
 const state=()=>({base:structuredClone(base),registry:[],relations:[],scenarios:[],activeScenarioId:null});
-test('versione 0.7.2 identificata',()=>assert.equal(VERSION,'0.7.2'));
+test('versione 0.7.3 identificata',()=>assert.equal(VERSION,'0.7.3'));
 test('walk percorre tutti i nodi e findNode è deterministico',()=>{let ids=[];walk(base.radice,n=>ids.push(n.id));assert.deepEqual(ids,['atto','art1','art1-com1']);assert.equal(findNode(base.radice,'art1-com1').etichetta,'1');});
 test('findPath restituisce la gerarchia completa',()=>assert.deepEqual(findPath(base.radice,'art1-com1').map(x=>x.id),['atto','art1','art1-com1']));
 test('locator conserva articolo e comma',()=>assert.equal(locator(base.radice,'art1-com1'),'articolo 1 › comma 1'));
@@ -44,4 +44,37 @@ test('abrogazione di titolo e capo è ammessa solo se classificati novellabili',
   assert.equal(validateOperation(base,'abrogazione','capo-I').esito,'ammessa');
   base.figli[0].metadati.novellabile=false;
   assert.equal(validateOperation(base,'abrogazione','titolo-I').esito,'bloccata');
+});
+
+test('v0.7.3: titolo e capo sono bersagli abrogabili e rubricabili',()=>{
+ const capo=node('capo1','capo','CAPO I','',[node('art2','articolo','2','',[node('com1','comma','1','Testo.')])]);
+ capo.rubrica='Disposizioni generali';capo.metadati={...capo.metadati,novellabile:true,classificazione:'struttura_articolato'};
+ const titolo=node('tit1','titolo','TITOLO I','',[capo]);titolo.rubrica='Disposizioni principali';titolo.metadati={...titolo.metadati,novellabile:true,classificazione:'struttura_articolato'};
+ const root=node('atto','atto',null,'',[titolo]);
+ assert.equal(validateOperation(root,'abrogazione','tit1').esito,'ammessa');
+ assert.equal(validateOperation(root,'abrogazione','capo1').esito,'ammessa');
+ assert.equal(validateOperation(root,'sostituzione_rubrica','tit1',{testoNuovo:'Nuovo titolo'}).esito,'ammessa');
+ assert.equal(validateOperation(root,'sostituzione_rubrica','capo1',{testoNuovo:'Nuovo capo'}).esito,'ammessa');
+});
+test('v0.7.3: simulazione abrogazione capo conserva il titolo e formula il riferimento gerarchico',()=>{
+ const capo=node('capo1','capo','CAPO I','',[node('art2','articolo','2','',[node('com1','comma','1','Testo.')])]);capo.rubrica='Disposizioni generali';capo.metadati={...capo.metadati,novellabile:true};
+ const titolo=node('tit1','titolo','TITOLO I','',[capo]);titolo.rubrica='Disposizioni principali';titolo.metadati={...titolo.metadati,novellabile:true};
+ const s={base:{radice:node('atto','atto',null,'',[titolo])},registry:[],relations:[],scenarios:[],activeScenarioId:null};
+ const r=addIntervention(s,'abrogazione','capo1');const sc=makeScenario(s,'Abrogazione capo');setScenarioDecision(sc,r.id,'incluso');
+ const out=applyScenario(s,sc);assert.equal(out.atto.radice.figli[0].figli.length,0);assert.equal(s.base.radice.figli[0].figli.length,1);
+ assert.match(composeDocument(s,sc).text,/Il capo I del titolo I è abrogato\./);
+});
+test('v0.7.3: le note di aggiornamento non sono bersagli normativi',()=>{
+ const note=node('nota29','nota-aggiornamento','29','Il D.L. ha disposto...',[]);note.metadati={tipoContenuto:'nota_aggiornamento',nonNovellabile:true};
+ const root=node('atto','atto',null,'',[note]);
+ assert.equal(validateOperation(root,'abrogazione','nota29').esito,'bloccata');
+});
+test('v0.7.3: migrazione progetto 0.7.2 riabilita Titoli e Capi vigenti e mantiene bloccati i discendenti abrogati',()=>{
+ const capo=node('capo1','capo','CAPO I','',[node('art2','articolo','2','',[node('com1','comma','1','Testo.')])]);capo.metadati={...capo.metadati,novellabile:false,statoVigenza:'vigente_non_attestato'};
+ const titolo=node('tit1','titolo','TITOLO I','',[capo]);titolo.metadati={...titolo.metadati,novellabile:false,statoVigenza:'vigente_non_attestato'};
+ const p={formatId:'no-velle-vague-project',formatVersion:'0.7.2',base:{radice:node('atto','atto',null,'',[titolo])},registry:[],relations:[],scenarios:[],activeScenarioId:null};
+ const migrated=normalizeImportedProject(p);const t=migrated.base.radice.figli[0],c=t.figli[0];assert.equal(t.metadati.novellabile,true);assert.equal(c.metadati.novellabile,true);
+ const repealed=node('tit2','titolo','TITOLO II','',[node('art3','articolo','3','',[node('com2','comma','1','Testo.')])]);repealed.rubrica='TITOLO ABROGATO';repealed.metadati={novellabile:false};
+ const p2={formatId:'no-velle-vague-project',formatVersion:'0.7.2',base:{radice:node('atto','atto',null,'',[repealed])},registry:[],relations:[],scenarios:[],activeScenarioId:null};
+ const m2=normalizeImportedProject(p2);assert.equal(m2.base.radice.figli[0].metadati.statoVigenza,'abrogata');assert.equal(m2.base.radice.figli[0].figli[0].metadati.novellabile,false);
 });
