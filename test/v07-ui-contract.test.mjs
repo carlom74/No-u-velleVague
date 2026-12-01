@@ -9,3 +9,17 @@ test('stili responsive presenti',()=>assert.match(css,/@media\(max-width:760px\)
 
 test('interfaccia distingue le componenti non novellabili e i conteggi XML/modello',()=>{assert.match(app,/PARTI INIZIALI/);assert.match(app,/FORMULA FINALE E SOTTOSCRIZIONI/);assert.match(app,/Elementi XML/);assert.match(app,/Partizioni normative/);});
 test('il form di intervento dipende dalla classificazione di novellabilità',()=>{assert.match(app,/selected\.metadati\?\.novellabile!==true/);assert.match(app,/motivazioneNonNovellabile/);});
+
+test('la selezione nell’indice prevede la navigazione coordinata nel testo', async () => {
+  const fs = await import('node:fs');
+  const app = fs.readFileSync(new URL('../v07-app.js', import.meta.url), 'utf8');
+  assert.match(app, /scrollIntoView\(\{behavior:'smooth',block:'center'\}\)/);
+});
+
+test('l’importazione progetto è disponibile dalla home e non dal workspace', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const app = fs.readFileSync(new URL('../v07-app.js', import.meta.url), 'utf8');
+  assert.match(html, /project-input-home/);
+  assert.match(app, /\$\('project-input'\)\.disabled=true/);
+});

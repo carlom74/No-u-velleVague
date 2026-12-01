@@ -71,7 +71,7 @@ function directText(el) {
 }
 function xmlNode(el, path, diagnostica, eidSeen) {
     const local = localName(el);
-    const tipo = MAP[local] || 'sconosciuto';
+    let tipo = MAP[local] || 'sconosciuto';
     const eid = el.getAttribute('eId');
     const sourceId = el.getAttribute('id');
     const id = `${path}/${slug(sourceId || eid || `${local}-${Array.from(el.parentElement?.children || []).indexOf(el) + 1}`)}`;
@@ -80,11 +80,39 @@ function xmlNode(el, path, diagnostica, eidSeen) {
     const heading = childElements.find(c => localName(c) === 'heading');
     const children = childElements.filter(c => !IGNORE.has(localName(c)) && !['num', 'heading'].includes(localName(c)))
         .map((c, i) => xmlNode(c, `${id}/${localName(c)}-${i + 1}`, diagnostica, eidSeen));
-    const label = num?.textContent?.replace(/\s+/g, ' ').trim() || null;
-    const x = node(id, tipo, label, directText(el), 'akn', children);
+    let label = num?.textContent?.replace(/\s+/g, ' ').trim() || null;
+    let bodyText = directText(el);
+    let headingText = heading?.textContent?.replace(/\s+/g, ' ').trim() || null;
+    const insertedParagraph = local === 'paragraph' && !label && /^\s*\(\(\s*\d+(?:-[a-z]+)?\s*\./i.test(bodyText);
+    if (insertedParagraph) {
+        const m = /^\s*\(\(\s*(\d+(?:-[a-z]+)?)\.\s*/i.exec(bodyText);
+        if (m) { label = `${m[1]}.`; bodyText = bodyText.slice(m[0].length).replace(/\s*\)\)\s*$/, '').trim(); }
+    }
+    // Normattiva può collocare l'intero testo di un articolo aggiunto dentro
+    // heading/ins, racchiuso da (( ... )). Non è una rubrica: è contenuto vigente.
+    let headingInserted = null;
+    if (local === 'article' && headingText && /^\s*\(\(/.test(headingText)) {
+        const inner = headingText.replace(/^\s*\(\(\s*/, '').replace(/\s*\)\)\s*$/, '').trim();
+        const m = /^\(([^)]+)\)\s*/.exec(inner);
+        const rubric = m ? m[1].trim() : null;
+        const rest = m ? inner.slice(m[0].length).trim() : inner;
+        headingInserted = { rubric, text: rest };
+        headingText = rubric;
+        const pm = /^(\d+(?:-[a-z]+)?)\.\s*([\s\S]*)$/i.exec(rest);
+        if (pm) {
+            const para = node(`${id}/paragraph-inserted-${pm[1]}`, 'comma', `${pm[1]}.`, pm[2].replace(/\s*\)\)\s*$/, '').trim(), 'akn-ins', []);
+            para.metadati = { inserito: true, origineInserimento: 'akn-heading-ins', marcatoriNormattiva: '((...))' };
+            children.push(para);
+        }
+    }
+    // ((29)) isolato è un richiamo/marker di aggiornamento, non un comma.
+    if (local === 'paragraph' && /^\s*\(\(\s*\d+\s*\)\)\s*$/.test(bodyText)) tipo = 'elemento';
+    const x = node(id, tipo, label, bodyText, 'akn', children);
     x.eId = eid;
     x.identificativoSorgente = sourceId || null;
-    x.rubrica = heading?.textContent?.replace(/\s+/g, ' ').trim() || null;
+    x.rubrica = headingText;
+    if (insertedParagraph || headingInserted) x.metadati = { ...x.metadati, inserito: true, origineInserimento: headingInserted ? 'akn-heading-ins' : 'akn-paragraph-ins', marcatoriNormattiva: '((...))' };
+    if (tipo === 'elemento' && local === 'paragraph') x.metadati = { ...x.metadati, marcatoreAggiornamento: true, nonNovellabile: true };
     for (const a of Array.from(el.attributes)) x.attributi[a.name] = a.value;
     if (eid) {
         const paths = eidSeen.get(eid) || [];
@@ -104,6 +132,8 @@ function xmlNode(el, path, diagnostica, eidSeen) {
 
 const NORMATIVE_TYPES = new Set(['articolo', 'comma', 'capoverso', 'lettera', 'numero']);
 const REPEALED_MARKERS = [
+    { re: /^\s*(?:\(\s*)*(?:TITOLO)\s+(?:ABROGATO|SOPPRESSO)\b/i, status: 'abrogata', scope: 'titolo' },
+    { re: /^\s*(?:\(\s*)*(?:CAPO)\s+(?:ABROGATO|SOPPRESSO)\b/i, status: 'abrogata', scope: 'capo' },
     { re: /^\s*(?:\(\s*)*(?:ARTICOLO)\s+(?:ABROGATO|SOPPRESSO)\b/i, status: 'abrogata', scope: 'articolo' },
     { re: /^\s*(?:\(\s*)*(?:COMMA)\s+(?:ABROGATO|SOPPRESSO)\b/i, status: 'abrogata', scope: 'comma' },
     { re: /^\s*(?:\(\s*)*(?:LETTERA)\s+(?:ABROGATA|SOPPRESSA)\b/i, status: 'abrogata', scope: 'lettera' },
@@ -114,19 +144,20 @@ function ownAndDescendantText(n) { return [n.rubrica || '', n.testo || '', ...(n
 function classifyBodyNode(n, inheritedBlocked = false) {
     const all = ownAndDescendantText(n);
     let status = null;
-    const markerSource = n.tipo === 'articolo'
+    const markerSource = ['articolo', 'titolo', 'capo'].includes(n.tipo)
         ? (n.figli || []).map(c => ownAndDescendantText(c)).find(t => t.trim()) || all
         : (n.testo || '');
     status = rilevaStatoPartizione(n.tipo, markerSource);
     const isCited = !!n.citato || !!n.metadati?.sottoalberoCitato;
     const structuralGroup = ['libro', 'parte', 'titolo', 'capo', 'sezione'].includes(n.tipo);
     const isNormative = NORMATIVE_TYPES.has(n.tipo);
+    const isAbrogableContainer = ['titolo', 'capo'].includes(n.tipo);
     const blocked = inheritedBlocked || !!status || isCited;
     n.metadati = { ...n.metadati,
         classificazione: isCited ? 'testo-citato' : structuralGroup ? 'struttura_articolato' : isNormative ? 'articolato_vigente' : n.tipo === 'allegato' ? 'allegato_non_novellabile' : 'elemento_accessorio',
         statoVigenza: status || (inheritedBlocked ? 'contenuto_di_partizione_non_vigente' : 'vigente_non_attestato'),
         novellabile: isNormative && !blocked && n.tipo !== 'sconosciuto',
-        motivazioneNonNovellabile: isCited ? 'Testo citato: non è parte dell’articolato modificabile.' : status ? 'La fonte identifica espressamente la partizione come abrogata o soppressa.' : inheritedBlocked ? 'La partizione appartiene a un contenitore abrogato o soppresso.' : structuralGroup ? 'Elemento di articolazione e navigazione, non bersaglio diretto di novella.' : !isNormative ? 'Elemento documentale o accessorio, non appartenente alle partizioni novellabili.' : null
+        motivazioneNonNovellabile: isCited ? 'Testo citato: non è parte dell’articolato modificabile.' : status ? 'La fonte identifica espressamente la partizione come abrogata o soppressa.' : inheritedBlocked ? 'La partizione appartiene a un contenitore abrogato o soppresso.' : structuralGroup && !isAbrogableContainer ? 'Elemento di articolazione e navigazione: è novellabile la rubrica, non il contenitore.' : !isNormative && !isAbrogableContainer ? 'Elemento documentale o accessorio, non appartenente alle partizioni novellabili.' : null
     };
     for (const c of n.figli || []) classifyBodyNode(c, blocked);
 }

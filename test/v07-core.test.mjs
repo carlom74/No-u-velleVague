@@ -4,7 +4,7 @@ import {rilevaStatoPartizione} from '../public/js/model.js';
 const node=(id,tipo,etichetta,testo='',figli=[])=>({id,idInterno:id,tipo,etichetta,rubrica:null,testo,eId:null,identificativoSorgente:null,eIdDuplicato:false,origine:'sintetico',attributi:{},figli,contenutoNonInterpretato:null,citato:false,metadati:{novellabile:['articolo','comma','capoverso','lettera','numero'].includes(tipo),classificazione:['articolo','comma','capoverso','lettera','numero'].includes(tipo)?'articolato_vigente':'elemento_accessorio',statoVigenza:'vigente_non_attestato'}});
 const comma=node('art1-com1','comma','1','Il testo vigente disciplina la procedura amministrativa.');const art=node('art1','articolo','1','',[comma]);const base={schemaVersion:'1.0.0',id:'fixture',identita:{urn:'urn:test',titolo:'Legge di prova',tipo:'legge',numero:'1',data:'2020-01-01',versione:'vigente'},fonte:{tipo:'akn',acquisitaIl:'2026-11-18'},profilo:{commiNumerati:true},radice:node('atto','atto',null,'',[art]),diagnostica:[],statistiche:{nodi:3,testoCaratteri:52}};
 const state=()=>({base:structuredClone(base),registry:[],relations:[],scenarios:[],activeScenarioId:null});
-test('versione 0.7.1 identificata',()=>assert.equal(VERSION,'0.7.1'));
+test('versione 0.7.2 identificata',()=>assert.equal(VERSION,'0.7.2'));
 test('walk percorre tutti i nodi e findNode è deterministico',()=>{let ids=[];walk(base.radice,n=>ids.push(n.id));assert.deepEqual(ids,['atto','art1','art1-com1']);assert.equal(findNode(base.radice,'art1-com1').etichetta,'1');});
 test('findPath restituisce la gerarchia completa',()=>assert.deepEqual(findPath(base.radice,'art1-com1').map(x=>x.id),['atto','art1','art1-com1']));
 test('locator conserva articolo e comma',()=>assert.equal(locator(base.radice,'art1-com1'),'articolo 1 › comma 1'));
@@ -32,3 +32,16 @@ test('importazione progetto normalizza ID semantici duplicati della 0.7.0',()=>{
 test('un progetto senza bersagli novellabili non abilita operazioni su nodi accessori',()=>{const accessory=node('annex1','allegato','A','Testo allegato.');accessory.metadati.novellabile=false;assert.equal(validateOperation({tipo:'atto',id:'atto',figli:[accessory]},'sostituzione_testo','annex1',{testoAtteso:'Testo',testoNuovo:'Nuovo'}).esito,'bloccata');});
 
 test('parser classifica le formule espresse di abrogazione/soppressione',()=>{assert.equal(rilevaStatoPartizione('articolo','((ARTICOLO ABROGATO DALLA L. 1/2020))'),'abrogata');assert.equal(rilevaStatoPartizione('comma','COMMA SOPPRESSO DALLA L. 1/2020.'),'soppressa');assert.equal(rilevaStatoPartizione('lettera','((LETTERA ABROGATA DAL D.LGS. 1/2020))'),'abrogata');assert.equal(rilevaStatoPartizione('numero','NUMERO SOPPRESSO DAL D.LGS. 1/2020.'),'soppressa');assert.equal(rilevaStatoPartizione('comma','Il comma abrogato dalla legge è richiamato in questa disposizione.'),null);});
+
+test('abrogazione di titolo e capo è ammessa solo se classificati novellabili', async () => {
+  const { validateOperation, makeScenario, addIntervention, applyScenario } = await import('../public/js/novella-core.js');
+  const base = { id:'atto', tipo:'atto', etichetta:null, testo:'', rubrica:null, metadati:{}, figli:[
+    {id:'titolo-I',tipo:'titolo',etichetta:'I',testo:'',rubrica:'Disposizioni generali',metadati:{novellabile:true},figli:[
+      {id:'capo-I',tipo:'capo',etichetta:'I',testo:'',rubrica:'Principi',metadati:{novellabile:true},figli:[]}
+    ]}
+  ]};
+  assert.equal(validateOperation(base,'abrogazione','titolo-I').esito,'ammessa');
+  assert.equal(validateOperation(base,'abrogazione','capo-I').esito,'ammessa');
+  base.figli[0].metadati.novellabile=false;
+  assert.equal(validateOperation(base,'abrogazione','titolo-I').esito,'bloccata');
+});

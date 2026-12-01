@@ -88,3 +88,8 @@ Aprire `http://localhost:8080/test/browser/novellazione-e2e.html`.
 ## Stato del rilascio
 
 Vedere `RELEASE-STATUS.md`, `TEST-REPORT-V0.7.1.md`, `CHANGELOG-V0.7.1.md` e `COLLAUDO-MANUALE-V0.7.1.md`. Non usare il documento modificativo generato come testo normativo validato senza revisione redazionale e giuridica.
+
+
+## Release 0.7.2 RC1
+
+La 0.7.2 RC1 introduce correzioni mirate al parsing semantico dei contenuti inseriti da Normattiva tra doppie parentesi, al trattamento di titoli/capi e alla navigazione indice-testo. Consultare `CHANGELOG-V0.7.2.md` e `RELEASE-STATUS.md`: il browser E2E e il collaudo su GitHub Pages restano da eseguire.

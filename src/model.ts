@@ -101,13 +101,26 @@ function directText(el:Element):string {
  return out.join('').replace(/[\t\r\n ]+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim();
 }
 function xmlNode(el:Element,path:string,diagnostica:Diagnostica[],eidSeen:Map<string,string[]>):NodoNormativo {
- const local=localName(el),tipo=MAP[local]||'sconosciuto';
+ const local=localName(el);let tipo=MAP[local]||'sconosciuto';
  const eid=el.getAttribute('eId'),sourceId=el.getAttribute('id');
  const id=`${path}/${slug(sourceId||eid||`${local}-${Array.from(el.parentElement?.children||[]).indexOf(el)+1}`)}`;
  const childElements=elementChildren(el),num=childElements.find(c=>localName(c)==='num'),heading=childElements.find(c=>localName(c)==='heading');
  const children=childElements.filter(c=>!IGNORE.has(localName(c))&&!['num','heading'].includes(localName(c))).map((c,i)=>xmlNode(c,`${id}/${localName(c)}-${i+1}`,diagnostica,eidSeen));
- const label=num?.textContent?.replace(/\s+/g,' ').trim()||null;
- const x=node(id,tipo,label,directText(el),'akn',children);x.eId=eid;x.identificativoSorgente=sourceId||null;x.rubrica=heading?.textContent?.replace(/\s+/g,' ').trim()||null;
+ let label=num?.textContent?.replace(/\s+/g,' ').trim()||null;
+ let bodyText=directText(el),headingText=heading?.textContent?.replace(/\s+/g,' ').trim()||null;
+ const insertedParagraph=local==='paragraph'&&!label&&/^\s*\(\(\s*\d+(?:-[a-z]+)?\s*\./i.test(bodyText);
+ if(insertedParagraph){const m=/^\s*\(\(\s*(\d+(?:-[a-z]+)?)\.\s*/i.exec(bodyText);if(m){label=`${m[1]}.`;bodyText=bodyText.slice(m[0].length).replace(/\s*\)\)\s*$/,'').trim();}}
+ let headingInserted:{rubric:string|null;text:string}|null=null;
+ if(local==='article'&&headingText&&/^\s*\(\(/.test(headingText)){
+  const inner=headingText.replace(/^\s*\(\(\s*/,'').replace(/\s*\)\)\s*$/,'').trim(),m=/^\(([^)]+)\)\s*/.exec(inner),rubric=m?m[1].trim():null,rest=m?inner.slice(m[0].length).trim():inner;
+  headingInserted={rubric,text:rest};headingText=rubric;
+  const pm=/^(\d+(?:-[a-z]+)?)\.\s*([\s\S]*)$/i.exec(rest);
+  if(pm){const para=node(`${id}/paragraph-inserted-${pm[1]}`,'comma',`${pm[1]}.`,pm[2].replace(/\s*\)\)\s*$/,'').trim(),'akn',[]);para.metadati={inserito:true,origineInserimento:'akn-heading-ins',marcatoriNormattiva:'((...))'};children.push(para);}
+ }
+ if(local==='paragraph'&&/^\s*\(\(\s*\d+\s*\)\)\s*$/.test(bodyText))tipo='elemento';
+ const x=node(id,tipo,label,bodyText,'akn',children);x.eId=eid;x.identificativoSorgente=sourceId||null;x.rubrica=headingText;
+ if(insertedParagraph||headingInserted)x.metadati={...x.metadati,inserito:true,origineInserimento:headingInserted?'akn-heading-ins':'akn-paragraph-ins',marcatoriNormattiva:'((...))'};
+ if(tipo==='elemento'&&local==='paragraph')x.metadati={...x.metadati,marcatoreAggiornamento:true,nonNovellabile:true};
  for(const a of Array.from(el.attributes))x.attributi[a.name]=a.value;
  if(eid){const paths=eidSeen.get(eid)||[];paths.push(id);eidSeen.set(eid,paths);}
  if(tipo==='sconosciuto'){x.contenutoNonInterpretato=new XMLSerializer().serializeToString(el);diagnostica.push({codice:'akn-elemento-non-mappato',severita:'info',messaggio:`Elemento AKN non mappato: ${local}; conservato integralmente.`,percorso:id});}
@@ -119,6 +132,8 @@ function xmlNode(el:Element,path:string,diagnostica:Diagnostica[],eidSeen:Map<st
 }
 const NORMATIVE_TYPES=new Set<TipoPartizione>(['articolo','comma','capoverso','lettera','numero']);
 const REPEALED_MARKERS:{scope:TipoPartizione;status:string;re:RegExp}[]=[
+ {scope:'titolo',status:'abrogata',re:/^\s*(?:\(\s*)*TITOLO\s+(?:ABROGATO|SOPPRESSO)\b/i},
+ {scope:'capo',status:'abrogata',re:/^\s*(?:\(\s*)*CAPO\s+(?:ABROGATO|SOPPRESSO)\b/i},
  {scope:'articolo',status:'abrogata',re:/^\s*(?:\(\s*)*ARTICOLO\s+(?:ABROGATO|SOPPRESSO)\b/i},
  {scope:'comma',status:'abrogata',re:/^\s*(?:\(\s*)*COMMA\s+(?:ABROGATO|SOPPRESSO)\b/i},
  {scope:'lettera',status:'abrogata',re:/^\s*(?:\(\s*)*LETTERA\s+(?:ABROGATA|SOPPRESSA)\b/i},
@@ -127,10 +142,10 @@ const REPEALED_MARKERS:{scope:TipoPartizione;status:string;re:RegExp}[]=[
 export function rilevaStatoPartizione(tipo:TipoPartizione,testo:string):string|null{const t=String(testo||''),marker=REPEALED_MARKERS.find(x=>x.scope===tipo&&x.re.test(t));return marker?(/SOPPRESS/i.test(t)?'soppressa':'abrogata'):null;}
 function testoDiscendente(n:NodoNormativo):string{return [n.rubrica||'',n.testo||'',...n.figli.map(testoDiscendente)].join(' ');}
 function classificaNodoArticolato(n:NodoNormativo,parentBlocked=false):void {
- const markerSource=n.tipo==='articolo'?(n.figli.map(testoDiscendente).find(t=>t.trim())||testoDiscendente(n)):(n.testo||'');
+ const markerSource=['articolo','titolo','capo'].includes(n.tipo)?(n.figli.map(testoDiscendente).find(t=>t.trim())||testoDiscendente(n)):(n.testo||'');
  const status=rilevaStatoPartizione(n.tipo,markerSource),cited=!!n.citato||!!n.metadati.sottoalberoCitato;
- const group=['libro','parte','titolo','capo','sezione'].includes(n.tipo),normative=NORMATIVE_TYPES.has(n.tipo),blocked=parentBlocked||!!status||cited;
- n.metadati={...n.metadati,classificazione:cited?'testo-citato':group?'struttura_articolato':normative?'articolato_vigente':n.tipo==='allegato'?'allegato_non_novellabile':'elemento_accessorio',statoVigenza:status||(parentBlocked?'contenuto_di_partizione_non_vigente':'vigente_non_attestato'),novellabile:normative&&!blocked,motivazioneNonNovellabile:cited?'Testo citato: non è parte dell’articolato modificabile.':status?'La fonte identifica espressamente la partizione come abrogata o soppressa.':parentBlocked?'La partizione appartiene a un contenitore abrogato o soppresso.':group?'Elemento di articolazione e navigazione, non bersaglio diretto di novella.':!normative?'Elemento documentale o accessorio, non appartenente alle partizioni novellabili.':null};
+ const group=['libro','parte','titolo','capo','sezione'].includes(n.tipo),normative=NORMATIVE_TYPES.has(n.tipo),abrogableContainer=['titolo','capo'].includes(n.tipo),blocked=parentBlocked||!!status||cited;
+ n.metadati={...n.metadati,classificazione:cited?'testo-citato':group?'struttura_articolato':normative?'articolato_vigente':n.tipo==='allegato'?'allegato_non_novellabile':'elemento_accessorio',statoVigenza:status||(parentBlocked?'contenuto_di_partizione_non_vigente':'vigente_non_attestato'),novellabile:(normative||abrogableContainer)&&!blocked,motivazioneNonNovellabile:cited?'Testo citato: non è parte dell’articolato modificabile.':status?'La fonte identifica espressamente la partizione come abrogata o soppressa.':parentBlocked?'La partizione appartiene a un contenitore abrogato o soppresso.':group&&!abrogableContainer?'Elemento di articolazione e navigazione: è novellabile la rubrica, non il contenitore.':!normative&&!abrogableContainer?'Elemento documentale o accessorio, non appartenente alle partizioni novellabili.':null};
  n.figli.forEach(c=>classificaNodoArticolato(c,blocked));
 }
 

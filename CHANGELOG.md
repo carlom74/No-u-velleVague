@@ -115,3 +115,12 @@
 - Aggiunto un test funzionale sul testo effettivo dell'A.S. 1308, articolo 1, comma 1, e una pagina browser per la prova con DOMParser e motore reali.
 - Aggiunti controlli unitari sulle formule; suite Fetta 1: 7/7 PASS.
 - La suite completa resta parzialmente bloccata dall'assenza locale della dipendenza `linkedom`; il test browser end-to-end è da eseguire in browser ordinario.
+
+## 0.7.2 RC1 — Parsing semantico e navigazione
+
+- Riconoscimento di contenuto normativo inserito tra doppie parentesi in `paragraph` senza `num` e in `article/heading/ins`.
+- Separazione della rubrica dal testo normativo aggiunto (caso art. 12-bis D.L. 69/2013).
+- Esclusione dei marker isolati `((29))` dalle partizioni normative.
+- Abrogazione possibile per titoli e capi; rubriche modificabili indipendentemente dal contenitore.
+- Navigazione indice-testo con scroll sul nodo selezionato.
+- Import progetto disponibile solo dalla home.

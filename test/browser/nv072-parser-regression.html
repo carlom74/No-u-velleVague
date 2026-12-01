@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>v0.7.2 parser regression</title><pre id="out">RUNNING</pre>
+<script type="module">
+import {daAkn,walk} from '../../public/js/model.js';
+const out=document.querySelector('#out'), results=[];
+const check=(name,fn)=>{try{if(!fn())throw new Error('assertion false');results.push(`PASS ${name}`)}catch(e){results.push(`FAIL ${name}: ${e.message}`)}};
+async function run(){
+ const l241=daAkn(await (await fetch('../fixtures/atti/legge_1990-08-07_n241__vig2026-01-01__ver2026-01-01.xml')).text());
+ let art2bis,art31;walk(l241.radice,n=>{if(n.tipo==='articolo'&&/2-bis/.test(n.etichetta||''))art2bis=n;if(n.tipo==='articolo'&&/31/.test(n.etichetta||''))art31=n;});
+ check('L.241 art.2-bis comma 1-bis ricostruito e novellabile',()=>!!art2bis?.figli.some(n=>n.tipo==='comma'&&/^1-bis/.test(n.etichetta||'')&&n.metadati.novellabile===true));
+ check('L.241 marker aggiornamento ((29)) escluso dalle partizioni normative',()=>!art2bis?.figli.some(n=>n.tipo==='comma'&&/^29/.test(n.etichetta||'')));
+ check('L.241 art.31 abrogato e non novellabile',()=>art31?.metadati.statoVigenza==='abrogata'&&art31.metadati.novellabile===false);
+ const dl69=daAkn(await (await fetch('../fixtures/atti/decreto-legge_2013-06-21_n69__vig2026-01-01__ver2026-01-01.xml')).text());
+ let art12bis;walk(dl69.radice,n=>{if(n.tipo==='articolo'&&/12-bis/.test(n.etichetta||''))art12bis=n;});
+ check('D.L.69 art.12-bis rubrica separata dal testo inserito',()=>!!art12bis?.rubrica?.includes('Sostegno alle imprese creditrici')&&!art12bis.rubrica.includes('17-sexies')&&art12bis.figli.some(n=>n.tipo==='comma'&&/^1/.test(n.etichetta||'')&&n.metadati.novellabile===true));
+ out.textContent=results.join('\n')+`\n\n${results.filter(x=>x.startsWith('PASS')).length} PASS · ${results.filter(x=>x.startsWith('FAIL')).length} FAIL`;
+}
+run().catch(e=>out.textContent='FATAL '+e.stack);
+</script>

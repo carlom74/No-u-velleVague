@@ -1,12 +1,9 @@
-# Stato release — No(u)velle vague v0.7.1
+# Release status — 0.7.2 RC1
 
-**Stato:** Release Candidate per collaudo utente (RC1).
-
-- 36 test automatici: PASS.
-- Controllo statico: PASS.
-- Type-check `src/model.ts`: PASS.
-- Browser E2E: predisposto, NON ESEGUITO.
-- GitHub Pages: NON VERIFICATO.
-- Collaudo utente: da eseguire.
-
-La release non è dichiarata completa. Le correzioni di parsing e persistenza sono candidate al collaudo; la UI sincronizzata e il compositore redazionale sono rinviati agli incrementi successivi.
+- Baseline: 0.7.1 RC1, conservata separatamente.
+- Build statica: PASS.
+- Test automatici Node: 39 PASS, 0 FAIL.
+- Sintassi JavaScript: PASS.
+- Browser E2E: NON ESEGUITO (tentativo Chromium headless non concluso in tempo utile).
+- GitHub Pages: NON ESEGUITO.
+- Stato: RC parziale per collaudo utente; non dichiarata release completa.
